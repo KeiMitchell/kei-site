@@ -484,14 +484,14 @@ html body > footer.sf .sf-logo { display: inline-flex; line-height: 0; }
 html body > footer.sf .sf-logo img { height: 20px; width: auto; display: block; filter: none; opacity: 1; }
 html body > footer.sf .sf-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 html body > footer.sf .sf-links a {
-  font-size: 14px; font-weight: 500; color: rgba(17, 17, 16, .58); text-decoration: none; letter-spacing: 0;
+  font-size: 14px; font-weight: 500; color: rgba(17, 17, 16, .66); text-decoration: none; letter-spacing: 0;
   transition: color .15s ease;
 }
 html body > footer.sf .sf-legal { margin-top: 28px; }
 html body > footer.sf .sf-legal > span,
 html body > footer.sf .sf-legal-links a,
 html body > footer.sf .ft-lang {
-  font-size: 13px; font-weight: 400; color: rgba(17, 17, 16, .45); text-decoration: none; letter-spacing: 0;
+  font-size: 13px; font-weight: 400; color: rgba(17, 17, 16, .6); text-decoration: none; letter-spacing: 0;
 }
 html body > footer.sf .sf-legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
 html body > footer.sf .ft-lang { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; font-family: inherit; }
