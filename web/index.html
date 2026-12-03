@@ -12,16 +12,16 @@
   <!-- Analytics: loads only after consent (see /consent.js) -->
   <script src="/consent.js" defer></script>
 
-  <meta name="description" content="hanjo Web: bilingual (EN/JA) websites, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
+  <meta name="description" content="hanjo Web: bilingual (EN/JA) websites, booking pages, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hanjo.ai/web/" />
   <meta property="og:title" content="hanjo Web · Websites & Online Stores · Los Angeles" />
-  <meta property="og:description" content="hanjo Web: bilingual (EN/JA) websites, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
+  <meta property="og:description" content="hanjo Web: bilingual (EN/JA) websites, booking pages, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
   <meta property="og:image" content="https://hanjo.ai/kei.JPG" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="hanjo Web · Websites & Online Stores · Los Angeles" />
-  <meta name="twitter:description" content="hanjo Web: bilingual (EN/JA) websites, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
+  <meta name="twitter:description" content="hanjo Web: bilingual (EN/JA) websites, booking pages, landing pages, and Shopify stores. Strategy, copy, design, and build by one accountable team." />
   <meta name="twitter:image" content="https://hanjo.ai/kei.JPG" />
   <link rel="canonical" href="https://hanjo.ai/web/" />
   <link rel="alternate" hreflang="en" href="https://hanjo.ai/web/" />
@@ -471,6 +471,8 @@
     .wx-cap strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
     .wx-cap a { color: var(--sage); margin-left: 4px; }
     .inc-badge { display: block; height: 24px; width: auto; margin-top: 14px; }
+    .pl .pl-who p a { color: var(--sage); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .pl .pl-who p a:hover { color: var(--ink); }
     .wb-note { max-width: 720px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.65; color: var(--muted); }
     .wb-note strong { color: var(--ink); font-weight: 600; }
     @media (min-width: 1024px) { .pl .wb-track3 { grid-template-columns: repeat(3, 1fr); } }
@@ -545,7 +547,7 @@
       "name": "What kinds of sites do you build?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Websites, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house."
+        "text": "Websites, booking pages, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house."
       }
     },
     {
@@ -590,10 +592,26 @@
     },
     {
       "@type": "Question",
+      "name": "Can you build a booking page on Square?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We build booking pages on Square Appointments with your services, add-ons, staff, and prices, in the same look as your site. Bookings, payments, and your calendar stay in Square."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your sites accessible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We build to WCAG 2.1 AA and run automated accessibility checks on phone and desktop before changes go live, so visitors can book with a keyboard or a screen reader."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What happens after launch?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Updates, small changes, and improvements are part of the service. You are not left with a site you cannot touch."
+        "text": "Updates, seasonal banners, and A/B tests on what visitors tap are part of the service. You are not left with a site you cannot touch."
       }
     }
   ]
@@ -697,7 +715,7 @@
     <div class="pl-hero-txt">
       <a href="/#services" class="pl-crumb" data-i18n="crumb">← All services</a>
       <h1 class="pl-h1" data-i18n="ph-h1">Websites and stores that earn&nbsp;trust<strong>and&nbsp;convert.</strong></h1>
-      <p class="pl-lede" data-i18n="ph-lead">hanjo Web covers everything your business shows the world: websites, landing pages, and Shopify stores: structure, copy, design, and code, in English and Japanese. No templates, no page builders, no agency layers.</p>
+      <p class="pl-lede" data-i18n="ph-lead">hanjo Web covers everything your business shows the world: websites, booking pages, landing pages, and Shopify stores. Structure, copy, design, and code, in English and Japanese. No templates, no page builders, no agency layers.</p>
       <div class="pl-actions">
         <a href="/contact/" class="pl-btn" data-i18n="hero-cta">
           Start with a free consultation
@@ -708,10 +726,10 @@
     <!-- WORK: a real client site, desktop and phone -->
     <div class="pl-hero-vis">
       <div class="wx-board">
-        <div class="wx-desk"><img src="/work/spa-site-desktop.jpg" alt="Head spa website on desktop" width="1440" height="900"></div>
-        <div class="wx-phone"><img src="/work/spa-site.jpg" alt="Head spa website, treatment menu on mobile" width="480" height="1036"></div>
+        <div class="wx-desk"><img src="/work/spa-hero-desktop.jpg" alt="Head spa website on desktop: headline, booking button, and starting price" width="1440" height="900"></div>
+        <div class="wx-phone"><img src="/work/spa-menu-phone.jpg" alt="Head spa website on mobile: treatment card with time, price, and booking button" width="480" height="1000"></div>
       </div>
-      <p class="wx-cap"><span data-i18n="wx-cap">Custom-coded website with a Square booking flow, plus the photo and video shoot, for a Japanese head spa in Los Angeles.</span></p>
+      <p class="wx-cap"><span data-i18n="wx-cap">Custom-coded website, Square booking flow, and photo and video shoot for a Japanese head spa in Los Angeles. Redesigned in December 2026 to match the booking form, with prices and reviews up front.</span></p>
     </div>
   </section>
 
@@ -739,9 +757,11 @@
       <li><h3 data-i18n="inc-2-h">Custom design</h3><p data-i18n="inc-2-p">An original design that fits your brand, not a theme. Mobile-first, fast, and consistent down to the details.</p></li>
       <li><h3 data-i18n="inc-3-h">Build & launch</h3><p data-i18n="inc-3-p">Clean, fast code with SEO basics, analytics, and contact forms wired in. Most sites launch within a few weeks.</p></li>
       <li><h3 data-i18n="inc-4-h">Landing pages</h3><p data-i18n="inc-4-p">Campaign and ad landing pages built around one goal: getting the visitor to book, buy, or inquire.</p></li>
+      <li><h3 data-i18n="inc-8-h">Booking pages</h3><p data-i18n="inc-8-p">Booking flows built on Square Appointments, with your services, add-ons, and staff in the same look as your site. Bookings still land in your Square calendar. On Square, the booking page comes free with <a href="/recovery/">hanjo Recovery</a>.</p></li>
       <li><h3 data-i18n="inc-5-h">Shopify stores</h3><p data-i18n="inc-5-p">New builds and migrations: product pages, checkout, payments, and shipping, ready to sell in the US market.</p><img class="inc-badge" src="/shopify-partners.svg" alt="Shopify Partners" height="24"></li>
       <li><h3 data-i18n="inc-6-h">Subscriptions & retention hooks</h3><p data-i18n="inc-6-p">Subscription setup plus the skip/pause/cancel-save logic that protects recurring revenue, wired into hanjo CRM.</p></li>
-      <li><h3 data-i18n="inc-7-h">After launch</h3><p data-i18n="inc-7-p">Updates, small changes, and improvements after launch. You're not left with a site you can't touch.</p></li>
+      <li><h3 data-i18n="inc-9-h">Accessibility</h3><p data-i18n="inc-9-p">Built to WCAG 2.1 AA, with automated checks on phone and desktop before changes go live. Visitors can book with a keyboard or a screen reader.</p></li>
+      <li><h3 data-i18n="inc-7-h">After launch</h3><p data-i18n="inc-7-p">Updates, seasonal banners, gift card promotions, and A/B tests on what visitors tap. You're not left with a site you can't touch.</p></li>
     </ul>
     <p class="wb-note" data-i18n="proof">We designed and built this site ourselves. We also work inside Shopify with Japanese DTC brands every day. <strong>What you're looking at is the portfolio.</strong></p>
   </section>
@@ -763,13 +783,15 @@
       <h2 id="faq-h" class="pl-h2" data-i18n="faq-h2">What clients ask <span>before we start.</span></h2>
     </div>
     <div class="pl-faq">
-      <details><summary data-i18n="faq-1-h">What kinds of sites do you build?</summary><p data-i18n="faq-1-p">Websites, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house.</p></details>
+      <details><summary data-i18n="faq-1-h">What kinds of sites do you build?</summary><p data-i18n="faq-1-p">Websites, booking pages, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house.</p></details>
       <details><summary data-i18n="faq-2-h">Do you work in English and Japanese?</summary><p data-i18n="faq-2-p">Yes. Page structure and copy are written in natural English and Japanese rather than translated after the fact, so both versions read like they were written first.</p></details>
       <details><summary data-i18n="faq-3-h">How long does a build take?</summary><p data-i18n="faq-3-p">Most sites launch within a few weeks. Landing pages and small sites are quick; larger builds and stores are scoped clearly up front so you know the timeline before work starts.</p></details>
       <details><summary data-i18n="faq-4-h">What does it cost?</summary><p data-i18n="faq-4-p">You get a clear scope and a clear number after the first call. Landing pages and small sites are quick; larger builds and stores are scoped up front. No vague proposals.</p></details>
       <details><summary data-i18n="faq-5-h">Do you use templates or page builders?</summary><p data-i18n="faq-5-p">No. Every site gets an original design that fits the brand rather than a theme, built with clean, fast code. Mobile-first, with SEO basics, analytics, and contact forms wired in.</p></details>
       <details><summary data-i18n="faq-6-h">Can you migrate an existing Shopify store?</summary><p data-i18n="faq-6-p">Yes. We handle new builds and migrations, including product pages, checkout, payments, and shipping, set up to sell in the US market. hanjo is a Shopify Partner.</p></details>
-      <details><summary data-i18n="faq-7-h">What happens after launch?</summary><p data-i18n="faq-7-p">Updates, small changes, and improvements are part of the service. You are not left with a site you cannot touch.</p></details>
+      <details><summary data-i18n="faq-8-h">Can you build a booking page on Square?</summary><p data-i18n="faq-8-p">Yes. We build booking pages on Square Appointments with your services, add-ons, staff, and prices, in the same look as your site. Bookings, payments, and your calendar stay in Square.</p></details>
+      <details><summary data-i18n="faq-9-h">Are your sites accessible?</summary><p data-i18n="faq-9-p">Yes. We build to WCAG 2.1 AA and run automated accessibility checks on phone and desktop before changes go live, so visitors can book with a keyboard or a screen reader.</p></details>
+      <details><summary data-i18n="faq-7-h">What happens after launch?</summary><p data-i18n="faq-7-p">Updates, seasonal banners, and A/B tests on what visitors tap are part of the service. You are not left with a site you cannot touch.</p></details>
     </div>
   </section>
 
@@ -813,7 +835,7 @@
         "faq-label": "Common questions",
         "faq-h2": "What clients ask <span>before we start.</span>",
         "faq-1-h": "What kinds of sites do you build?",
-        "faq-1-p": "Websites, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house.",
+        "faq-1-p": "Websites, booking pages, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house.",
         "faq-2-h": "Do you work in English and Japanese?",
         "faq-2-p": "Yes. Page structure and copy are written in natural English and Japanese rather than translated after the fact, so both versions read like they were written first.",
         "faq-3-h": "How long does a build take?",
@@ -825,7 +847,11 @@
         "faq-6-h": "Can you migrate an existing Shopify store?",
         "faq-6-p": "Yes. We handle new builds and migrations, including product pages, checkout, payments, and shipping, set up to sell in the US market. hanjo is a Shopify Partner.",
         "faq-7-h": "What happens after launch?",
-        "faq-7-p": "Updates, small changes, and improvements are part of the service. You are not left with a site you cannot touch.",
+        "faq-7-p": "Updates, seasonal banners, and A/B tests on what visitors tap are part of the service. You are not left with a site you cannot touch.",
+        "faq-8-h": "Can you build a booking page on Square?",
+        "faq-8-p": "Yes. We build booking pages on Square Appointments with your services, add-ons, staff, and prices, in the same look as your site. Bookings, payments, and your calendar stay in Square.",
+        "faq-9-h": "Are your sites accessible?",
+        "faq-9-p": "Yes. We build to WCAG 2.1 AA and run automated accessibility checks on phone and desktop before changes go live, so visitors can book with a keyboard or a screen reader.",
         "skip": "Skip to content",
             "crumb": "← All services",
             "announce": "<strong>Now taking new clients.</strong> Free 30-minute consultation, in English or Japanese.",
@@ -853,9 +879,9 @@
             "footer-name": "Kei Nakayama",
             "footer-location": "Los Angeles, CA",
             "ph-h1": "Websites and stores that earn&nbsp;trust<strong>and&nbsp;convert.</strong>",
-            "ph-lead": "hanjo Web covers everything your business shows the world: websites, landing pages, and Shopify stores: structure, copy, design, and code, in English and Japanese. No templates, no page builders, no agency layers.",
+            "ph-lead": "hanjo Web covers everything your business shows the world: websites, booking pages, landing pages, and Shopify stores. Structure, copy, design, and code, in English and Japanese. No templates, no page builders, no agency layers.",
             "inc-h2": "Everything a site needs, <span>from strategy to launch.</span>",
-            "wx-cap": "Custom-coded website with a Square booking flow, plus the photo and video shoot, for a Japanese head spa in Los Angeles.",
+            "wx-cap": "Custom-coded website, Square booking flow, and photo and video shoot for a Japanese head spa in Los Angeles. Redesigned in December 2026 to match the booking form, with prices and reviews up front.",
             "proof": "We designed and built this site ourselves. We also work inside Shopify with Japanese DTC brands every day. <strong>What you're looking at is the portfolio.</strong>",
             "price": "Landing pages and small sites are quick; larger builds and stores are scoped clearly up front. <strong>You'll have a number after the first call. No vague proposals.</strong>",
             "inc-1-h": "Structure & copywriting",
@@ -871,7 +897,11 @@
             "inc-6-h": "Subscriptions & retention hooks",
             "inc-6-p": "Subscription setup plus the skip/pause/cancel-save logic that protects recurring revenue, wired into hanjo CRM.",
             "inc-7-h": "After launch",
-            "inc-7-p": "Updates, small changes, and improvements after launch. You're not left with a site you can't touch.",
+            "inc-7-p": "Updates, seasonal banners, gift card promotions, and A/B tests on what visitors tap. You're not left with a site you can't touch.",
+            "inc-8-h": "Booking pages",
+            "inc-8-p": "Booking flows built on Square Appointments, with your services, add-ons, and staff in the same look as your site. Bookings still land in your Square calendar. On Square, the booking page comes free with <a href=\"/recovery/\">hanjo Recovery</a>.",
+            "inc-9-h": "Accessibility",
+            "inc-9-p": "Built to WCAG 2.1 AA, with automated checks on phone and desktop before changes go live. Visitors can book with a keyboard or a screen reader.",
             "how-1-h": "Free call",
             "how-1-p": "What the site needs to do: audience, goal, and reference sites. 20–30 minutes.",
             "how-2-h": "Proposal & design",
@@ -883,7 +913,7 @@
         "faq-label": "よくあるご質問",
         "faq-h2": "よくいただく、<span>7つの質問。</span>",
         "faq-1-h": "どんなサイトをつくれますか？",
-        "faq-1-p": "コーポレートサイト、広告用のランディングページ、Shopifyストア。新規構築も、既存サイトからの移行も対応します。構成・原稿・デザイン・実装まで一貫して社内で行います。",
+        "faq-1-p": "コーポレートサイト、予約ページ、広告用のランディングページ、Shopifyストア。新規構築も、既存サイトからの移行も対応します。構成・原稿・デザイン・実装まで一貫して社内で行います。",
         "faq-2-h": "英語と日本語の両方に対応していますか？",
         "faq-2-p": "はい。あとから翻訳するのではなく、それぞれの言語で構成と原稿を書き起こします。どちらも、はじめからその言語で書かれた文章になります。",
         "faq-3-h": "公開までどれくらいかかりますか？",
@@ -895,7 +925,11 @@
         "faq-6-h": "既存のShopifyストアの移行もできますか？",
         "faq-6-p": "はい。商品ページ、チェックアウト、決済、配送設定まで、米国市場で販売できる状態に整えます。hanjoはShopifyパートナーです。",
         "faq-7-h": "公開後のサポートはありますか？",
-        "faq-7-p": "あります。更新や細かな修正、改善も継続して対応します。手を入れられないサイトをお渡しして終わりにはしません。",
+        "faq-7-p": "あります。更新や季節のバナー、どちらがよくタップされるかのABテストまで継続して対応します。手を入れられないサイトをお渡しして終わりにはしません。",
+        "faq-8-h": "Squareの予約ページも作れますか？",
+        "faq-8-p": "はい。Square予約と連携し、メニュー・オプション・担当者・料金を、サイトと同じデザインの予約ページにまとめます。予約・決済・カレンダーはこれまで通りSquareで管理できます。",
+        "faq-9-h": "アクセシビリティには対応していますか？",
+        "faq-9-p": "はい。WCAG 2.1 AAに沿って制作し、公開前にスマホとパソコンの両方で自動チェックをかけます。キーボードだけでも、読み上げ機能でも予約まで進めます。",
         "skip": "本文へスキップ",
             "crumb": "← サービス一覧に戻る",
             "announce": "<strong>新規のご相談を受付中。</strong>まずは30分の無料相談から。日本語・英語のどちらでも。",
@@ -923,9 +957,9 @@
             "footer-name": "Kei Nakayama",
             "footer-location": "ロサンゼルス",
             "ph-h1": "信頼される見た目と、<strong>成果につながる導線を。</strong>",
-            "ph-lead": "hanjo Webは、ビジネスの「顔」となるすべてをお作りします。ホームページ、ランディングページ、そしてShopifyのECサイトまで。構成・文章・デザイン・実装を、日英両言語で一貫して手がけます。テンプレートの流用や外注には頼りません。",
+            "ph-lead": "hanjo Webは、ビジネスの「顔」となるすべてをお作りします。ホームページ、予約ページ、ランディングページ、そしてShopifyのECサイトまで。構成・文章・デザイン・実装を、日英両言語で一貫して手がけます。テンプレートの流用や外注には頼りません。",
             "inc-h2": "戦略から公開まで、<span>サイトに必要なすべてを。</span>",
-            "wx-cap": "ロサンゼルスの日本式ヘッドスパ。Webサイトはテンプレートを使わずゼロから制作し、予約はSquareと連携。写真と動画の撮影も担当しました。",
+            "wx-cap": "ロサンゼルスの日本式ヘッドスパ。Webサイトはテンプレートを使わずゼロから制作し、予約はSquareと連携。写真と動画の撮影も担当しました。2026年12月のリニューアルで見た目を予約フォームとそろえ、料金と口コミが先に目に入る構成にしました。",
             "proof": "このサイトも、デザインからコードまで自分たちで作ったものです。日本のD2CブランドのShopifyも日々運用しています。<strong>いまご覧いただいているものが、そのままポートフォリオです。</strong>",
             "price": "ランディングページや小規模なサイトは、短期間で公開できます。規模の大きな案件やECサイトも、着手前に明確なお見積りをご提示します。<strong>初回のご相談で、金額の目安がわかります。</strong>",
             "inc-1-h": "構成・コピーライティング",
@@ -941,7 +975,11 @@
             "inc-6-h": "定期購入・リテンション連携",
             "inc-6-p": "定期購入の設定と、スキップ・一時停止・解約防止のロジック。hanjo CRMと直結させます。",
             "inc-7-h": "公開後のサポート",
-            "inc-7-p": "公開後の更新や改善にも対応します。「触れないサイト」を渡して終わり、にはしません。",
+            "inc-7-p": "季節のバナーやギフトカードの告知、どちらがよくタップされるかのABテストまで、公開後の更新と改善にも対応します。「触れないサイト」を渡して終わり、にはしません。",
+            "inc-8-h": "予約ページ",
+            "inc-8-p": "Square予約と連携した予約フォームを、メニュー・オプション・担当者の選択までサイトと同じデザインで作ります。予約はこれまで通りSquareのカレンダーに入ります。Squareをお使いなら、<a href=\"/recovery/\">hanjo Recovery</a>で無料で導入できます。",
+            "inc-9-h": "アクセシビリティ",
+            "inc-9-p": "国際基準のWCAG 2.1 AAに沿って制作し、公開前にスマホとパソコンの両方で自動チェックをかけます。キーボードだけでも、読み上げ機能でも予約まで進めます。",
             "how-1-h": "無料相談",
             "how-1-p": "サイトの目的、ターゲット、参考サイトについてお話しします。20〜30分。",
             "how-2-h": "ご提案・デザイン",
