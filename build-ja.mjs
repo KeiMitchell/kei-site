@@ -273,9 +273,9 @@ const JA_ONLY = {
   },
   "us-ec": {
     title: "日本ブランドのアメリカ販売・越境ECを日本語で支援 | hanjo",
-    description: "アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。",
+    description: "アメリカで販売したい日本のブランドを、日本語で支援します。現地の市場調査、Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。",
     service: "日本ブランドのアメリカ販売の支援",
-    serviceType: "Shopifyストア構築、英語コピー、広告運用、メール運用",
+    serviceType: "アメリカ現地の市場調査、Shopifyストア構築、英語コピー、広告運用、メール運用",
     english: `${ORIGIN}/en/crm/`,
   },
 };
