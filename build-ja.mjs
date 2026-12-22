@@ -28,30 +28,30 @@ const ORIGIN = "https://hanjo.ai";
  */
 const HEAD_JA = {
   "": {
-    title: "hanjo · ロサンゼルスの日英グロースパートナー",
-    description: "ロサンゼルスを拠点に、日本語と英語で、店舗の集客とリピートをオンラインで支えます。広告、サイト・ECサイト制作、メール・SMS、予約の取りこぼし回復。メールでの無料相談を受付中。",
+    title: "ロサンゼルスの店舗集客・ホームページ制作を日本語で | hanjo",
+    description: "ロサンゼルスの美容室・サロン・クリニックなどの店舗と、米国で販売する日本ブランドの集客を、日本語で支援します。ホームページ制作、Square予約フォーム、Google・Instagram広告、メール・SMS運用。メールでの相談は無料です。",
   },
   crm: {
-    title: "hanjo CRM · メール & SMSマーケティング · ロサンゼルス",
-    description: "Shopifyで販売するD2Cブランド向けのメール・SMS運用。コピーからデザイン、自動フローの構築まで一貫して対応し、初回購入者をリピーターに変えます。",
+    title: "米国向けKlaviyo・Shopifyメール運用代行を日本語で | hanjo CRM",
+    description: "米国で販売する日本ブランドのメール・SMS運用を、日本語でのやり取りで代行します。Klaviyoの初期設定、英語コピー、デザイン、自動フローの構築まで一貫対応。ロサンゼルス拠点。",
   },
   web: {
-    title: "hanjo Web · ホームページ・ECサイト制作 · ロサンゼルス",
-    description: "日本語と英語のホームページ、予約ページ、ランディングページ、Shopifyストア。構成・コピー・デザイン・実装まで一貫対応。テンプレートは使いません。Shopifyパートナー。",
+    title: "ロサンゼルスのホームページ制作・Shopify構築を日本語で | hanjo Web",
+    description: "ロサンゼルスでのホームページ制作を日本語で相談できます。日英サイト、Square連携の予約ページ、ランディングページ、米国向けShopifyストアまで、構成・文章・デザイン・実装を一貫対応。Shopifyパートナー。",
   },
   ads: {
-    description: "hanjo Adsは、広告プラットフォームが本来受け取れない成果データを届け、実際に購入・予約・再来するお客様に配信を集中させます。",
+    description: "ロサンゼルス拠点、日本語で相談できるGoogle広告・Meta（Instagram・Facebook）広告の運用。実際の予約・購入・再来店のデータを広告に戻し、来てほしいお客様に配信を集中させます。サロン・スパ・クリニックに対応。",
   },
   recovery: {
-    description: "予約フォームの再構築と、SMS・メールの自動フォローで、取りこぼした予約を売上に戻します。サロン・スパ・クリニック向け。初期費用も月額費用もない成果報酬型。",
+    description: "ロサンゼルスの美容室・サロン・スパ・クリニック向け。予約フォームの作り直しと、SMS・メールの自動フォローで、途中で離れた予約を売上に戻します。初期費用・月額費用ゼロの完全成果報酬。日本語対応。",
   },
   about: {
-    title: "hanjoについて · ロサンゼルス",
-    description: "ロサンゼルスを拠点に、日本語と英語で活動するグロースパートナー、hanjoについて。代表は中山 慧。",
+    title: "会社概要 | 日本語で相談できるロサンゼルスのhanjo",
+    description: "ロサンゼルスを拠点に、日本語と英語で店舗や日本ブランドの集客を支援するhanjoの会社概要。代表は中山 慧。",
   },
   contact: {
-    title: "お問い合わせ · hanjo · ロサンゼルス",
-    description: "事業のことをお聞かせください。無料相談を、日本語でも英語でもメールで承ります。",
+    title: "お問い合わせ（日本語対応） | hanjo ロサンゼルス",
+    description: "ホームページ制作、集客、広告、メール運用のご相談を日本語で承ります。フォームは1分ほど、メールでご返信します。相談は無料です。",
   },
   terms: {
     title: "利用規約 · hanjo · ロサンゼルス",
@@ -146,7 +146,34 @@ function applyPlaceholders(html, ja, stats) {
 
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+/* ── JSON-LD: FAQ from the same keys as the visible FAQ, plus URL and language ── */
+const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+function localiseJsonLd(html, source, ja, jaUrl, head) {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (whole, a, body, z) => {
+    const data = JSON.parse(body);
+    if (data["@type"] === "FAQPage") {
+      for (const q of data.mainEntity) {
+        const at = source.indexOf(`">${q.name}</summary>`);
+        const key = at === -1 ? null : source.slice(0, at).match(/data-i18n="([^"]+)$/)?.[1];
+        const answerKey = key?.replace(/-h$/, "-p").replace(/_h3$/, "_p");
+        if (!ja[key] || !ja[answerKey] || key === answerKey) throw new Error(`FAQ has no Japanese text: ${q.name}`);
+        q.name = plain(ja[key]);
+        q.acceptedAnswer.text = plain(ja[answerKey]);
+      }
+      data.url = jaUrl;
+      data.inLanguage = "ja";
+    } else if (["Service", "AboutPage", "ContactPage"].includes(data["@type"])) {
+      data.url = jaUrl;
+      if (head.description) data.description = head.description;
+      if (data.inLanguage) data.inLanguage = "ja";
+    } else return whole;
+    return `${a}\n${JSON.stringify(data, null, 2)}\n  ${z}`;
+  });
+}
+
 function localise(html, ja, path, head, stats) {
+  const source = html;
   html = applyI18n(html, ja, stats);
   html = applyPlaceholders(html, ja, stats);
 
@@ -189,6 +216,12 @@ function localise(html, ja, path, head, stats) {
     /(<meta property="og:type"[^>]*>)/,
     `$1\n  <meta property="og:locale" content="ja_JP" />`
   );
+
+  // Structured data must match the Japanese text on the page, not the English source.
+  html = localiseJsonLd(html, source, ja, jaUrl, head);
+
+  // The footer language link points back at the English page.
+  html = html.replace(/(<a class="ft-lang" href=")[^"]*(" hreflang=")ja(")/, `$1${ORIGIN}${path}$2en$3`);
 
   // Keep visitors inside /ja/ when they click through.
   html = html.replace(/(<a\b[^>]*\shref=")\/(?!\/)([^"]*)(")/g, (whole, a, rest, b) => {
