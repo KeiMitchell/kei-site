@@ -267,7 +267,16 @@ const JA_ONLY = {
   salon: {
     title: "アメリカの美容室・サロンの集客とSquare予約を日本語で | hanjo",
     description: "アメリカの美容室・ヘッドスパ・エステ・ネイルサロンの集客を日本語で支援します。Squareにつながる予約フォーム、英語と日本語のホームページ、Google・Instagram広告、再来店のメールまで。予約フォームは初期費用・月額費用なしの成果報酬です。",
+    service: "美容室・サロンの集客と予約の支援",
+    serviceType: "サロンの集客、予約フォーム、ホームページ制作",
     english: `${ORIGIN}/en/recovery/`,
+  },
+  "us-ec": {
+    title: "日本ブランドのアメリカ販売・越境ECを日本語で支援 | hanjo",
+    description: "アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。",
+    service: "日本ブランドのアメリカ販売の支援",
+    serviceType: "Shopifyストア構築、英語コピー、広告運用、メール運用",
+    english: `${ORIGIN}/en/crm/`,
   },
 };
 
@@ -298,8 +307,8 @@ for (const [page, head] of Object.entries(JA_ONLY)) {
     "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) },
   }));
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: "美容室・サロンの集客と予約の支援", description: head.description, url,
-      serviceType: "サロンの集客、予約フォーム、ホームページ制作", areaServed: { "@type": "Country", name: "United States" },
+    { "@context": "https://schema.org", "@type": "Service", name: head.service, description: head.description, url,
+      serviceType: head.serviceType, areaServed: { "@type": "Country", name: "United States" },
       provider: { "@type": "Organization", name: "hanjo", url: ORIGIN } },
     { "@context": "https://schema.org", "@type": "FAQPage", url, inLanguage: "ja", mainEntity: faq },
   ];

@@ -1,0 +1,122 @@
+<style>
+    .pl .ue-hero { padding-bottom: 72px; }
+    .pl .pl-h2 span { display: block; }
+    .ue-board { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; padding: 40px 32px; background: #E8EBE4; border-radius: 4px; }
+    .ue-board img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 1px 2px rgba(17,17,16,.06), 0 12px 32px -12px rgba(17,17,16,.18); }
+    .ue-board img:first-child { aspect-ratio: 480 / 585; }
+    .ue-board img:last-child { aspect-ratio: 480 / 525; margin-top: 40px; }
+    .pl .ue-who2 { row-gap: 48px; }
+    .ue-fees { margin: 56px 0 0; border-top: 1px solid var(--ink); }
+    .ue-fees > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 56px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
+    .ue-fees dt { font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+    .ue-fees dd { margin: 0; font-size: 16px; line-height: 1.8; color: var(--muted); }
+    .ue-fees strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) {
+      .pl .ue-hero { padding-bottom: 48px; }
+      .ue-board { gap: 12px; padding: 20px 16px; }
+      .ue-board img:last-child { margin-top: 20px; }
+      .ue-fees > div { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
+<main class="pl">
+  <section class="pl-hero ue-hero" id="main" tabindex="-1">
+    <div class="pl-hero-txt">
+      <p class="pl-kicker">アメリカで販売する、日本のブランドの方へ</p>
+      <h1 class="pl-h1">日本のブランドを、<strong>アメリカのお客様へ。</strong></h1>
+      <p class="pl-lede">Shopifyのストア、英語の文章、広告、購入後のメールまで。やり取りは日本語、お客様に届くものは英語で作ります。</p>
+      <div class="pl-actions">
+        <a href="/ja/contact/" class="pl-btn">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#fees" class="pl-link">費用を見る</a>
+      </div>
+    </div>
+    <div class="pl-hero-vis">
+      <div class="ue-board">
+        <img src="/email-showcase/mon-campaign.jpg" alt="英語のメールの見本。犬の写真に、見出しと割引のボタンが重なる季節キャンペーン" width="480" height="914">
+        <img src="/email-showcase/andew-product.jpg" alt="英語のメールの見本。生チョコレートの写真と、短い商品紹介、購入ボタン" width="480" height="866">
+      </div>
+      <p class="pl-cap">hanjoが制作した英語メールのデザイン見本です。ブランド名は架空のものです。</p>
+    </div>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="why-h">
+    <div class="pl-sec-head">
+      <h2 id="why-h" class="pl-h2">アメリカで売るときに、<span>つまずきやすい3つ。</span></h2>
+    </div>
+    <ul class="pl-who">
+      <li><h3>日本語を訳した商品ページ</h3><p>日本では説明のいらないことも、初めて見る方には伝わりません。何の商品で、どう使い、なぜこの値段なのかを、英語で一から書く必要があります。</p></li>
+      <li><h3>買う直前の不安</h3><p>送料はいくらか、いつ届くか、返品できるか。知らないブランドだからこそ、答えが見つからなければ、そこで買うのをやめてしまいます。</p></li>
+      <li><h3>一度きりの購入</h3><p>広告で初めてのお客様を集めても、購入後の連絡がなければ、次の注文のたびにまた広告費がかかります。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="do-h">
+    <div class="pl-sec-head">
+      <h2 id="do-h" class="pl-h2">日本のブランドのために、<span>hanjoができること。</span></h2>
+      <p class="pl-sub">ストアだけ、メールだけのご依頼も受けています。いま足りないところから始められます。</p>
+    </div>
+    <ul class="pl-who ue-who2">
+      <li><h3>Shopifyストアの構築と移行</h3><p>商品ページ、決済、配送設定まで、アメリカで販売できる状態に整えます。hanjoはShopifyパートナーです。</p></li>
+      <li><h3>英語の商品説明とブランド紹介</h3><p>日本語の原稿を訳すのではなく、ブランドの背景をうかがって、アメリカのお客様に向けた英語で書き起こします。</p></li>
+      <li><h3>Google・Instagram広告</h3><p>広告の運用と、広告から来た方が最初に見るページの制作を、あわせてお任せいただけます。</p></li>
+      <li><h3>購入前後のメール</h3><p>登録後のご案内、購入後の使い方、買い足しのお知らせ、しばらく注文のない方へのご連絡。KlaviyoやMailchimpで設定します。</p></li>
+      <li><h3>定期購入</h3><p>定期購入の設定から、スキップや一時停止の案内まで。続けやすい仕組みを、ストアとメールの両方で整えます。</p></li>
+      <li><h3>公開後の運用</h3><p>季節のキャンペーン、バナーの差し替え、どちらがよくタップされるかのテストまで、続けて対応します。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-proof" aria-labelledby="case-h">
+    <div class="pl-proof-in">
+      <div class="pl-big" data-pl-rise aria-hidden="true"><span>30</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg><span>300</span></div>
+      <div class="pl-proof-txt">
+        <h2 id="case-h">アクティブ顧客が、30人から300人に。</h2>
+        <p>日本国内で販売する、Shopifyのペットフードブランドの実績です。購入後のメールとキャンペーンを12ヶ月続けました。アメリカ向けの販売でも、同じ考え方で購入後の流れを作ります。</p>
+        <dl class="pl-facts">
+          <div><dt>月間解約率</dt><dd>15% → 9%</dd></div>
+          <div><dt>期間</dt><dd>12ヶ月</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-sec" id="fees" aria-labelledby="fees-h">
+    <div class="pl-sec-head">
+      <h2 id="fees-h" class="pl-h2">費用は、<span>始める前にお伝えします。</span></h2>
+    </div>
+    <dl class="ue-fees">
+      <div><dt>Shopifyストア</dt><dd>内容に合わせたお見積もりです。制作範囲と金額を、着手前にメールでお送りします。</dd></div>
+      <div><dt>メールの構築と運用</dt><dd>構築は<strong>通常 $1,500〜$3,000 から</strong>。その後の運用は月額契約です。どちらの金額も、着手前にメールでお伝えします。</dd></div>
+      <div><dt>広告</dt><dd>月間広告費に対する一定の割合です。料率は始める前に決めます。</dd></div>
+    </dl>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="how-h">
+    <div class="pl-sec-head">
+      <h2 id="how-h" class="pl-h2">ご相談から公開まで</h2>
+    </div>
+    <ol class="pl-track wb-track3" data-pl-track>
+      <li><h3>フォームを送る</h3><p>商品のこと、いまの販売状況、困っていることをお聞かせください。1分ほどで終わります。営業のお電話はしません。</p></li>
+      <li><h3>メールでご提案</h3><p>いまのストアやメールを確認し、どこから始めるとよいかと、費用をお伝えします。やり取りは日本語です。</p></li>
+      <li><h3>制作と公開</h3><p>公開前に一緒に確認します。英語の文章には、何を書いているかがわかる日本語の説明を付けます。</p></li>
+    </ol>
+  </section>
+
+  <section class="pl-sec pl-sec--line pl-sec--faq" aria-labelledby="faq-h">
+    <div class="pl-sec-head">
+      <h2 id="faq-h" class="pl-h2">日本のブランドの方から<span>よくいただく質問。</span></h2>
+    </div>
+    <div class="pl-faq">
+      <details><summary>まだアメリカで販売していなくても相談できますか？</summary><p>はい。これから始める段階でもご相談いただけます。いまの準備の状況をうかがって、先に決めておくことからお伝えします。</p></details>
+      <details><summary>日本に会社があるままでも依頼できますか？</summary><p>はい。日本の会社からのご依頼も受けています。hanjoはロサンゼルスを拠点に、日本語でやり取りします。</p></details>
+      <details><summary>日本向けのShopifyストアがあります。作り直しが必要ですか？</summary><p>必ずしも必要ではありません。いまのストアに英語とドル表示を加える方法と、アメリカ向けのストアを分ける方法があります。商品数や配送方法をうかがって、合うほうをご提案します。</p></details>
+      <details><summary>輸出入の手続きや、税金、商品の規制も相談できますか？</summary><p>関税、売上税、食品や化粧品などの規制、物流の手配は、hanjoでは承っていません。それぞれの専門家にご確認ください。hanjoが担当するのは、ストア、文章、広告、メールです。</p></details>
+      <details><summary>英語の問い合わせ対応もお願いできますか？</summary><p>お客様への個別の返信は承っていません。よくある質問のページや、注文後の案内メールを英語で整えて、問い合わせが減るようにします。</p></details>
+      <details><summary>どれくらいで始められますか？</summary><p>メールの構築は、開始から3〜5週間が目安です。ストアは商品数と制作範囲によって変わるため、着手前にスケジュールをお伝えします。</p></details>
+    </div>
+  </section>
+
+  <section class="pl-cta">
+    <h2><span>ブランドのことを、</span> <em>日本語でお聞かせください。</em></h2>
+    <p>フォームは1分ほどで終わります。メールで、日本語でご返信します。</p>
+    <a href="/ja/contact/" class="pl-btn pl-btn--light">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </section>
+</main>

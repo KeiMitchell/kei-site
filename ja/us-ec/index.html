@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本ブランドのアメリカ販売・越境ECを日本語で支援 | hanjo</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <!-- Analytics: loads only after consent (see /consent.js) -->
+  <script src="/consent.js" defer></script>
+
+  <meta name="description" content="アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://hanjo.ai/ja/us-ec/" />
+  <meta property="og:title" content="日本ブランドのアメリカ販売・越境ECを日本語で支援 | hanjo" />
+  <meta property="og:description" content="アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。" />
+  <meta property="og:image" content="https://hanjo.ai/kei.JPG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="日本ブランドのアメリカ販売・越境ECを日本語で支援 | hanjo" />
+  <meta name="twitter:description" content="アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。" />
+  <meta name="twitter:image" content="https://hanjo.ai/kei.JPG" />
+  <link rel="canonical" href="https://hanjo.ai/ja/us-ec/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,900;1,300;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+JP:wght@300;400;500;600&family=Shippori+Mincho+B1:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:      #F5F4F0;
+      --white:   #ffffff;
+      --sage:    #3A5C45;
+      --ink:     #111110;
+      --muted:   rgba(17,17,16,0.72);
+      --faint:   rgba(17,17,16,0.68);
+      --border:  #E4E2DC;
+      --radius:  14px;
+      --radius-sm: 100px;
+      --max:     700px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { [data-reveal] { transition: none !important; opacity: 1 !important; transform: none !important; } }
+    .announce { background: var(--ink); color: rgba(255,255,255,0.65); text-align: center; font-size: 12.5px; padding: 9px 20px; line-height: 1.4; }
+    .announce strong { color: var(--bg); font-weight: 500; }
+    nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 15px clamp(24px, 4.5vw, 72px); }
+    .logo { display: inline-flex; align-items: center; text-decoration: none; line-height: 0; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-avail { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--faint); letter-spacing: 0.02em; }
+    .avail-dot { width: 6px; height: 6px; background: #52a46a; border-radius: 50%; flex-shrink: 0; animation: pulse 2.5s ease-in-out infinite; }
+    .lang-toggle { background: none; border: none; padding: 5px 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--faint); cursor: pointer; letter-spacing: 0.06em; transition: color 0.2s, border-color 0.2s, background 0.15s; display: inline-flex; align-items: center; line-height: 1; font-family: inherit; }
+    .lang-toggle:hover { color: var(--ink); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--bg); background: var(--ink); text-decoration: none; padding: 9px 18px; border-radius: var(--radius-sm); transition: opacity 0.2s, transform 0.2s; letter-spacing: 0.01em; }
+    .nav-cta:hover { opacity: 0.82; transform: translateY(-1px); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; padding: 13px 26px; border-radius: var(--radius-sm); transition: opacity 0.2s, transform 0.22s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .btn svg { transition: transform 0.2s; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn--dark { color: var(--bg); background: var(--ink); }
+    .btn--dark:hover { opacity: 0.82; transform: translateY(-1px); }
+    .btn--light { color: var(--ink); background: var(--bg); }
+    .btn--light:hover { background: #ffffff; transform: translateY(-1px); }
+    .btn-note { font-size: 12px; font-weight: 300; color: var(--muted); letter-spacing: 0.02em; }
+    footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.09); }
+    .footer-inner { max-width: 1060px; margin: 0 auto; padding: 26px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-logo { display: inline-flex; align-items: center; line-height: 0; }
+    .footer-logo img { filter: brightness(100); opacity: 0.45; }
+    .footer-meta { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+    .footer-meta a, .footer-meta span { font-size: 12px; font-weight: 300; letter-spacing: 0.03em; color: rgba(255,255,255,0.38); text-decoration: none;   padding: 8px 0; display: inline-block; }
+    .footer-meta a:hover { color: rgba(255,255,255,0.75); }
+    html[lang="ja"] body { font-family: 'Noto Sans JP', -apple-system, sans-serif; line-height: 1.8; }
+    html[lang="ja"] .inc-list h3, html[lang="ja"] .step h3, html[lang="ja"] .btn, html[lang="ja"] .btn-note, html[lang="ja"] .cta-note-dark, html[lang="ja"] .label, html[lang="ja"] .crumb, html[lang="ja"] .nav-avail, html[lang="ja"] .nav-cta, html[lang="ja"] .footer-meta a, html[lang="ja"] .footer-meta span, html[lang="ja"] .announce { font-family: 'Noto Sans JP', sans-serif; }
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    @media (max-width: 1120px) { .nav-links { gap: 20px; } }
+    .nav-links a {
+      font-family: 'Playfair Display', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      opacity: 0.66;
+      text-decoration: none;
+      padding: 8px 0;
+      position: relative;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 100%; bottom: 3px;
+      height: 1.5px;
+      background: var(--sage);
+      transition: right 0.25s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { right: 0; }
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--sage);
+    }
+    .nav-links a.active:hover { color: var(--sage); }
+    .nav-links a.active::after { right: 0; }
+    @media (max-width: 880px) { .nav-links { display: none; } }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 13px 20px; }
+      .nav-avail { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; padding: 22px 24px; }
+      .footer-meta { flex-direction: column; gap: 6px; align-items: flex-start; }
+    }
+
+    /* ── growth.hanjo.ai design alignment ── */
+    body { background: var(--white); }
+    nav { background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); }
+    .announce { background: var(--sage); color: rgba(255,255,255,0.8); }
+    .announce strong { color: #ffffff; }
+    .nav-cta, .btn--dark { background: var(--sage); }
+    .nav-cta:hover, .btn--dark:hover { background: #2e4a38; opacity: 1; }
+    .btn--light { color: var(--sage); }
+    footer { background: var(--white); border-top: 1px solid var(--border); }
+    .footer-logo img { filter: none; opacity: 1; }
+    .footer-meta a, .footer-meta span { color: var(--muted); }
+    .footer-meta a:hover { color: var(--sage); }
+    @media print {
+      [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; }
+    }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  
+    /* ── SMOOTH PAGE TRANSITIONS: header/footer stay put ── */
+    @view-transition { navigation: auto; }
+    nav { view-transition-name: site-header; }
+    .announce { view-transition-name: site-announce; }
+    footer { view-transition-name: site-footer; }
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition { navigation: none; }
+    }
+  
+    /* ── MOCK CLIENT SITE (showcase) ── */
+    .mk { --mkbg: #FFF9F2; --mkink: #3E2E25; --mkacc: #C96F4A; --mksand: #F3E5D3; background: #ffffff; }
+    .mk-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #F0E7DA; }
+    .mk-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; color: var(--mkink); }
+    .mk-logo-jp { font-family: 'Noto Sans JP', sans-serif; font-size: 8px; font-weight: 500; color: var(--mkacc); vertical-align: middle; margin-left: 2px; }
+    .mk-links { display: flex; gap: 10px; }
+    .mk-links i { width: 22px; height: 3.5px; border-radius: 2px; background: #E4D7C3; }
+    .mk-cta { font-size: 9px; font-weight: 600; color: #fff; background: var(--mkacc); border-radius: 99px; padding: 5px 12px; }
+    .mk-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: center; background: var(--mkbg); padding: 18px 18px 16px; }
+    .mk-hero-l { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+    .mk-kicker { font-size: 6.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mkacc); }
+    .mk-h1 { font-family: 'Playfair Display', serif; font-size: 17.5px; line-height: 1.15; font-weight: 700; color: var(--mkink); }
+    .mk-sub { font-size: 8.5px; line-height: 1.5; color: #8A7A6B; }
+    .mk-btn { font-size: 8.5px; font-weight: 600; color: #fff; background: var(--mkink); border-radius: 99px; padding: 5px 13px; margin-top: 3px; }
+    .mk-arch { position: relative; width: 100%; max-width: 130px; height: 128px; margin-left: auto; background: var(--mksand); border-radius: 65px 65px 10px 10px; overflow: hidden; }
+    .mk-sun { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E2926B, var(--mkacc)); animation: mkFloat 5s ease-in-out infinite; }
+    .mk-hill { position: absolute; bottom: -18px; left: -12px; right: -12px; height: 58px; border-radius: 50% 50% 0 0; background: #E8D3B8; }
+    @keyframes mkFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+    .mk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 18px 18px; background: #ffffff; }
+    .mk-card { display: flex; flex-direction: column; gap: 3px; }
+    .mk-img { height: 56px; border-radius: 9px; }
+    .mk-img--1 { background: linear-gradient(135deg, #F2DDBB, #E3B885); }
+    .mk-img--2 { background: linear-gradient(135deg, #D8E3C2, #A8BC80); }
+    .mk-img--3 { background: linear-gradient(135deg, #E5C9B4, #B98868); }
+    .mk-name { font-size: 8px; font-weight: 600; color: var(--mkink); margin-top: 2px; }
+    .mk-price { font-size: 7.5px; color: #A79684; }
+    @media (prefers-reduced-motion: reduce) { .mk-sun { animation: none; } }
+  
+    /* ── CTA: modern flat ── */
+    .nav-cta, .btn--dark, .btn-primary, form .btn {
+      color: #ffffff;
+      background: var(--sage);
+      border: none;
+      box-shadow: none;
+      transition: background-color 0.18s ease;
+    }
+    .nav-cta:hover, .btn--dark:hover, .btn-primary:hover, form .btn:hover {
+      color: #ffffff;
+      background: #2e4a38;
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+    .nav-cta:active, .btn--dark:active, .btn-primary:active, form .btn:active {
+      background: #263d2f;
+      transform: none;
+      filter: none;
+      box-shadow: none;
+    }
+    .nav-cta svg, .btn--dark svg, .btn-primary svg, .btn--light svg {
+      transition: transform 0.2s ease;
+    }
+    .nav-cta:hover svg, .btn--dark:hover svg, .btn-primary:hover svg, .btn--light:hover svg {
+      transform: translateX(3px);
+    }
+    .btn--light {
+      color: var(--sage);
+      background: #ffffff;
+      border: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      transition: background-color 0.18s ease;
+    }
+    .btn--light:hover { color: var(--sage); background: #eef0ea; transform: none; }
+    .btn--light:active { background: #e3e6df; transform: none; }
+  
+    /* ── FULL-PAGE HERO ── */
+    /* Fallbacks only: the script after </nav> writes the measured nav height. */
+    :root { --chrome-h: 74px; }
+    @media (max-width: 880px) { :root { --chrome-h: 65px; } }
+      /* ── CTA geometry: one standard ── */
+    .btn--dark, .btn--light {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      gap: 8px;
+      padding: 15px 30px;
+      border-radius: 100px;
+    }
+      /* ── MOBILE MENU ── */
+    .nav-burger { display: none; }
+    .mobile-menu { display: none; }
+    @media (max-width: 880px) {
+      .nav-inner { padding: 12px 16px; }
+      .lang-toggle { display: none; }
+      .nav-right { gap: 12px; }
+      .nav-cta { font-size: 12.5px; padding: 9px 16px; }
+      .nav-burger { width: 44px; height: 44px; margin-right: -8px; }
+      .mm-lang {
+        display: block;
+        margin-top: 32px;
+        background: none;
+        border: none;
+        padding: 8px 0;
+        font-size: 13.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #5C5C59;
+        cursor: pointer;
+        font-family: inherit;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.45s ease 0.5s, transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s, color 0.2s;
+      }
+      .mm-lang:hover { color: #111110; }
+      .mobile-menu.open .mm-lang { opacity: 1; transform: none; }
+      .nav-burger {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+      }
+      .nav-burger span {
+        display: block;
+        width: 20px;
+        height: 1.5px;
+        background: #111110;
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .nav-burger[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+      .nav-burger[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+      .mobile-menu {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: #F5F4F0;
+        padding: 140px 32px 48px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s;
+      }
+      .mobile-menu.open { opacity: 1; visibility: visible; }
+      .mm-links { display: flex; flex-direction: column; }
+      .mm-links a {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #111110;
+        text-decoration: none;
+        padding: 16px 0;
+        border-bottom: 1px solid #E4E2DC;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .mm-links a.active { color: #3A5C45; }
+      .mm-ico { color: #3A5C45; flex-shrink: 0; opacity: 0.85; }
+      .mm-name { flex: 1; }
+      .mm-arrow { color: rgba(17, 17, 16, 0.3); flex-shrink: 0; }
+      .mm-links a.active .mm-arrow { color: #3A5C45; }
+
+      .mobile-menu.open .mm-links a { opacity: 1; transform: none; }
+      .mobile-menu.open .mm-links a:nth-child(1) { transition-delay: 0.05s; }
+      .mobile-menu.open .mm-links a:nth-child(2) { transition-delay: 0.12s; }
+      .mobile-menu.open .mm-links a:nth-child(3) { transition-delay: 0.19s; }
+      .mobile-menu.open .mm-links a:nth-child(4) { transition-delay: 0.26s; }
+      .mobile-menu.open .mm-links a:nth-child(5) { transition-delay: 0.33s; }
+      .mobile-menu.open .mm-links a:nth-child(6) { transition-delay: 0.4s; }
+      @media (prefers-reduced-motion: reduce) {
+        .mm-links a { transition: opacity 0.2s; transform: none; }
+      }
+    }
+      /* ── MAIN CTA EMPHASIS + SHINE ── */
+    .btn--dark, .btn-primary, .nav-cta, form .btn, .btn--light {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn--dark::after, .btn-primary::after, .nav-cta::after, form .btn::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -80%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: ctaShine 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn--light::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -80%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(58, 92, 69, 0.12), transparent);
+      transform: skewX(-20deg);
+      animation: ctaShine 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ctaShine {
+      0%, 58% { left: -80%; }
+      78%, 100% { left: 130%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn--dark::after, .btn-primary::after, .nav-cta::after, form .btn::after, .btn--light::after { animation: none; display: none; }
+    }
+      /* ── NATURAL JA LINE BREAKING (phrase-based where supported) ── */
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
+    html[lang="ja"] p, html[lang="ja"] li,
+    html[lang="ja"] .announce, html[lang="ja"] .btn-note, html[lang="ja"] .lead,
+    body.lang-ja h1, body.lang-ja h2, body.lang-ja h3,
+    body.lang-ja p, body.lang-ja li, body.lang-ja .risk-banner {
+      word-break: auto-phrase;
+    }
+    p, li, .lead, .hero-desc, .announce, .btn-note { text-wrap: pretty; }
+      .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 300;
+      background: var(--sage);
+      color: #ffffff;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 0 0 10px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+    /* ── FOOTER CANONICAL (identical metrics on every page) ── */
+    footer { background: #ffffff; border-top: 1px solid var(--border); }
+    .footer-inner {
+      max-width: 1060px; margin: 0 auto; padding: 26px 40px;
+      display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .footer-meta { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 18px; }
+    .footer-meta a, .footer-meta span {
+      font-size: 12px; font-weight: 300; letter-spacing: 0.03em;
+      color: var(--gray, #5C5C59); text-decoration: none; padding: 8px 0; display: inline-block;
+    }
+    .footer-meta a:hover { color: #111110; }
+    .footer-logo img { height: 22px; display: block; }
+    @media (max-width: 880px) { .footer-inner { padding: 22px 24px; } }
+    @media (max-width: 640px) { .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; } }
+    /* ── JAPANESE LINE BREAKING ──
+       Two separate problems were showing up on narrow screens.
+
+       1. Most elements inherited line-break: auto, which lets the browser break
+          before ー and small kana: リピータ / ー, ブランドオーナ / ー.
+          `strict` applies 禁則処理 so those can never start a line.
+
+       2. word-break: auto-phrase was set on body copy as well as headings. In
+          long-form Japanese it degrades rather than helping, and it was the
+          direct cause of コンバージ / ョン on the ads page. Verified by toggling
+          it off in the browser: 3 violations -> 0. It stays on headings, where
+          short display text benefits from breaking at phrase boundaries and
+          compound words like 支援 are kept whole.
+
+       text-wrap: pretty discourages a lone trailing character (アクティブ顧客 / 数).
+
+       Two selector families because ads and recovery drive their Japanese
+       typography off body.lang-ja while the other pages use html[lang="ja"]. */
+    html[lang="ja"] body, body.lang-ja {
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    html[lang="ja"] p, html[lang="ja"] li, html[lang="ja"] span,
+    html[lang="ja"] td, html[lang="ja"] th, html[lang="ja"] dd, html[lang="ja"] dt,
+    body.lang-ja p, body.lang-ja li, body.lang-ja span,
+    body.lang-ja td, body.lang-ja th, body.lang-ja dd, body.lang-ja dt {
+      word-break: normal;
+      line-break: strict;
+      text-wrap: pretty;
+    }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
+    html[lang="ja"] .hero h1, html[lang="ja"] .page-hero h1,
+    body.lang-ja h1, body.lang-ja h2, body.lang-ja h3,
+    body.lang-ja .hero h1, body.lang-ja .page-hero h1 {
+      word-break: auto-phrase;
+      line-break: strict;
+    }
+
+    /* ── 2026-10 quiet editorial pass (see /DESIGN.md) ──
+       Hero copy then real client work on the Board; plain headings,
+       no eyebrow labels, no scroll fade, hairline lists. */
+    :root { --board: #E8EBE4; --muted-solid: #5C5C59; }
+    [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .btn--dark::after, .btn--light::after, .nav-cta::after { content: none !important; animation: none !important; }
+
+    .wx-desk, .wx-phone { display: block; overflow: hidden; border-radius: 6px; background: var(--white); box-shadow: 0 1px 2px rgba(17,17,16,.06), 0 12px 32px -12px rgba(17,17,16,.18); }
+    .wx-phone { aspect-ratio: 480 / 1000; }
+    .wx-desk img, .wx-phone img { display: block; width: 100%; height: auto; }
+    a.wx-desk { transition: transform .15s ease-out; }
+    a.wx-desk:hover { transform: translateY(-3px); }
+
+    /* ── 2026-11: shared .pl components (brand.css) ── */
+    .pl-h2 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; text-wrap: balance; }
+    html[lang="ja"] .pl-h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.4; }
+    html[lang="ja"] .pl-h2 span, html[lang="ja"] .pl-cta h2 span { word-break: auto-phrase; }
+    .pl .wb-hero { padding-bottom: 72px; }
+    @media (min-width: 1024px) { .pl .wb-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+    .pl-hero-vis .wx-board {
+      background: var(--sage-l); border-radius: 4px; padding: 28px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 27%; gap: 20px; align-items: end;
+    }
+    .wx-cap { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .wx-cap strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+    .wx-cap a { color: var(--sage); margin-left: 4px; }
+    .inc-badge { display: block; height: 24px; width: auto; margin-top: 14px; }
+    .pl .pl-who p a { color: var(--sage); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .pl .pl-who p a:hover { color: var(--ink); }
+    .wb-note { max-width: 720px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.65; color: var(--muted); }
+    .wb-note strong { color: var(--ink); font-weight: 600; }
+    @media (min-width: 1024px) { .pl .wb-track3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px) {
+      .pl-hero-vis .wx-board { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .wx-phone { display: none; }
+    }
+    @media (max-width: 640px) { .pl .wb-hero { padding-bottom: 48px; } }
+    /* keep the "Recovery" label inside a 375px screen */
+    @media (max-width: 767px) { .pl .pl-ring--where { max-width: 256px; } }
+  
+    .pl .ue-hero { padding-bottom: 72px; }
+    .pl .pl-h2 span { display: block; }
+    .ue-board { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; padding: 40px 32px; background: #E8EBE4; border-radius: 4px; }
+    .ue-board img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 1px 2px rgba(17,17,16,.06), 0 12px 32px -12px rgba(17,17,16,.18); }
+    .ue-board img:first-child { aspect-ratio: 480 / 585; }
+    .ue-board img:last-child { aspect-ratio: 480 / 525; margin-top: 40px; }
+    .pl .ue-who2 { row-gap: 48px; }
+    .ue-fees { margin: 56px 0 0; border-top: 1px solid var(--ink); }
+    .ue-fees > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 56px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
+    .ue-fees dt { font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+    .ue-fees dd { margin: 0; font-size: 16px; line-height: 1.8; color: var(--muted); }
+    .ue-fees strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) {
+      .pl .ue-hero { padding-bottom: 48px; }
+      .ue-board { gap: 12px; padding: 20px 16px; }
+      .ue-board img:last-child { margin-top: 20px; }
+      .ue-fees > div { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/api/*" } }
+      ]},
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <script>
+    (function () {
+      if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) return;
+      var seen = {};
+      document.addEventListener('pointerover', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+        if (!a) return;
+        var u = a.href;
+        if (seen[u] || u.indexOf('/api/') !== -1) return;
+        seen[u] = 1;
+        var l = document.createElement('link');
+        l.rel = 'prefetch';
+        l.href = u;
+        document.head.appendChild(l);
+      }, { passive: true });
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "日本ブランドのアメリカ販売の支援",
+  "description": "アメリカで販売したい日本のブランドを、日本語で支援します。Shopifyストアの構築、英語の商品説明、Google・Instagram広告、Klaviyoのメール運用まで。拠点はロサンゼルス。費用は着手前にメールでお伝えします。",
+  "url": "https://hanjo.ai/ja/us-ec/",
+  "serviceType": "Shopifyストア構築、英語コピー、広告運用、メール運用",
+  "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "hanjo",
+    "url": "https://hanjo.ai"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://hanjo.ai/ja/us-ec/",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "まだアメリカで販売していなくても相談できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。これから始める段階でもご相談いただけます。いまの準備の状況をうかがって、先に決めておくことからお伝えします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本に会社があるままでも依頼できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。日本の会社からのご依頼も受けています。hanjoはロサンゼルスを拠点に、日本語でやり取りします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本向けのShopifyストアがあります。作り直しが必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必ずしも必要ではありません。いまのストアに英語とドル表示を加える方法と、アメリカ向けのストアを分ける方法があります。商品数や配送方法をうかがって、合うほうをご提案します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "輸出入の手続きや、税金、商品の規制も相談できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "関税、売上税、食品や化粧品などの規制、物流の手配は、hanjoでは承っていません。それぞれの専門家にご確認ください。hanjoが担当するのは、ストア、文章、広告、メールです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "英語の問い合わせ対応もお願いできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "お客様への個別の返信は承っていません。よくある質問のページや、注文後の案内メールを英語で整えて、問い合わせが減るようにします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どれくらいで始められますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "メールの構築は、開始から3〜5週間が目安です。ストアは商品数と制作範囲によって変わるため、着手前にスケジュールをお伝えします。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/motion.css">
+  <script>
+  /* Hide the JP switch for visitors in the US */
+  (function () {
+    var d = document.documentElement, saved = null, cc = null;
+    try { saved = localStorage.getItem('hanjo-lang'); cc = localStorage.getItem('hanjo-cc'); } catch (e) {}
+    if (/^\/ja(\/|$)/.test(location.pathname) || saved === 'ja' || /^ja/i.test(navigator.language || '')) return;
+    if (cc === 'US') d.classList.add('no-lang'); else if (!cc) d.classList.add('lang-pending');
+    fetch('/api/geo').then(function (r) { return r.json(); }).then(function (j) {
+      var c = j.country || 'XX';
+      try { localStorage.setItem('hanjo-cc', c); } catch (e) {}
+      d.classList.toggle('no-lang', c === 'US');
+    }).catch(function () {}).then(function () { d.classList.remove('lang-pending'); });
+  })();
+  </script>
+</head>
+<body class="lang-ja">
+
+  <a class="skip-link" href="#main" data-i18n="skip">本文へスキップ</a>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="/ja/" class="logo" aria-label="hanjo">
+        <img src="/hanjo-logo.svg" alt="hanjo" height="26" />
+      </a>
+      <div class="nav-links" aria-label="Site">
+        <a href="/ja/">Home</a>
+        <a href="/ja/crm/">CRM</a>
+        <a href="/ja/web/">Web</a>
+        <a href="/ja/ads/">Ads</a>
+        <a href="/ja/recovery/">Recovery</a>
+        <a href="/ja/contact/">Contact</a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-toggle" onclick="location.href='https://hanjo.ai/en/crm/'" title="Switch language" data-i18n="lang-toggle">EN</button>
+        <a href="/ja/contact/" class="nav-cta" data-i18n="nav-cta">無料相談 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <button class="nav-burger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <script>
+    /* Full-page hero: --chrome-h tracks the real nav height (it shifts with
+       language and breakpoint) so the hero ends exactly at the fold. */
+    (function () {
+      var nav = document.querySelector('nav');
+      if (!nav) return;
+      var root = document.documentElement;
+      function syncChromeHeight() {
+        root.style.setProperty('--chrome-h', nav.getBoundingClientRect().height + 'px');
+      }
+      syncChromeHeight();
+      if (window.ResizeObserver) new ResizeObserver(syncChromeHeight).observe(nav);
+      else addEventListener('resize', syncChromeHeight);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncChromeHeight);
+    })();
+
+    /* Every page opens at the very top: fresh loads, reloads, back and
+       forward (including pages restored from the back/forward cache), and
+       links that carry a #section. The browser's own jump is undone on load,
+       but never after the visitor has started scrolling themselves. */
+    (function () {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var moved = false;
+      var top = function () {
+        if (moved) return;
+        try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+        catch (e) { window.scrollTo(0, 0); }
+      };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+        addEventListener(t, function () { moved = true; }, { passive: true, once: true });
+      });
+      top();
+      document.addEventListener('DOMContentLoaded', top);
+      addEventListener('load', function () { top(); setTimeout(top, 0); });
+      addEventListener('pageshow', function (e) { if (e.persisted) { moved = false; top(); } });
+    })();
+  </script>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="navigation" aria-label="Menu">
+  <div class="mm-links">
+    <a href="/ja/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span class="mm-name">Home</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="/ja/crm/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="mm-name">CRM</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="/ja/web/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="mm-name">Web</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="/ja/ads/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span class="mm-name">Ads</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="/ja/recovery/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="mm-name">Recovery</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    <a href="/ja/contact/"><svg class="mm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span class="mm-name">Contact</span><svg class="mm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+  </div>
+    <button class="mm-lang" onclick="document.querySelector('.lang-toggle').click(); toggleMenu();">English / 日本語</button>
+</div>
+
+  <main class="pl">
+  <section class="pl-hero ue-hero" id="main" tabindex="-1">
+    <div class="pl-hero-txt">
+      <p class="pl-kicker">アメリカで販売する、日本のブランドの方へ</p>
+      <h1 class="pl-h1">日本のブランドを、<strong>アメリカのお客様へ。</strong></h1>
+      <p class="pl-lede">Shopifyのストア、英語の文章、広告、購入後のメールまで。やり取りは日本語、お客様に届くものは英語で作ります。</p>
+      <div class="pl-actions">
+        <a href="/ja/contact/" class="pl-btn">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#fees" class="pl-link">費用を見る</a>
+      </div>
+    </div>
+    <div class="pl-hero-vis">
+      <div class="ue-board">
+        <img src="/email-showcase/mon-campaign.jpg" alt="英語のメールの見本。犬の写真に、見出しと割引のボタンが重なる季節キャンペーン" width="480" height="914">
+        <img src="/email-showcase/andew-product.jpg" alt="英語のメールの見本。生チョコレートの写真と、短い商品紹介、購入ボタン" width="480" height="866">
+      </div>
+      <p class="pl-cap">hanjoが制作した英語メールのデザイン見本です。ブランド名は架空のものです。</p>
+    </div>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="why-h">
+    <div class="pl-sec-head">
+      <h2 id="why-h" class="pl-h2">アメリカで売るときに、<span>つまずきやすい3つ。</span></h2>
+    </div>
+    <ul class="pl-who">
+      <li><h3>日本語を訳した商品ページ</h3><p>日本では説明のいらないことも、初めて見る方には伝わりません。何の商品で、どう使い、なぜこの値段なのかを、英語で一から書く必要があります。</p></li>
+      <li><h3>買う直前の不安</h3><p>送料はいくらか、いつ届くか、返品できるか。知らないブランドだからこそ、答えが見つからなければ、そこで買うのをやめてしまいます。</p></li>
+      <li><h3>一度きりの購入</h3><p>広告で初めてのお客様を集めても、購入後の連絡がなければ、次の注文のたびにまた広告費がかかります。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="do-h">
+    <div class="pl-sec-head">
+      <h2 id="do-h" class="pl-h2">日本のブランドのために、<span>hanjoができること。</span></h2>
+      <p class="pl-sub">ストアだけ、メールだけのご依頼も受けています。いま足りないところから始められます。</p>
+    </div>
+    <ul class="pl-who ue-who2">
+      <li><h3>Shopifyストアの構築と移行</h3><p>商品ページ、決済、配送設定まで、アメリカで販売できる状態に整えます。hanjoはShopifyパートナーです。</p></li>
+      <li><h3>英語の商品説明とブランド紹介</h3><p>日本語の原稿を訳すのではなく、ブランドの背景をうかがって、アメリカのお客様に向けた英語で書き起こします。</p></li>
+      <li><h3>Google・Instagram広告</h3><p>広告の運用と、広告から来た方が最初に見るページの制作を、あわせてお任せいただけます。</p></li>
+      <li><h3>購入前後のメール</h3><p>登録後のご案内、購入後の使い方、買い足しのお知らせ、しばらく注文のない方へのご連絡。KlaviyoやMailchimpで設定します。</p></li>
+      <li><h3>定期購入</h3><p>定期購入の設定から、スキップや一時停止の案内まで。続けやすい仕組みを、ストアとメールの両方で整えます。</p></li>
+      <li><h3>公開後の運用</h3><p>季節のキャンペーン、バナーの差し替え、どちらがよくタップされるかのテストまで、続けて対応します。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-proof" aria-labelledby="case-h">
+    <div class="pl-proof-in">
+      <div class="pl-big" data-pl-rise aria-hidden="true"><span>30</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg><span>300</span></div>
+      <div class="pl-proof-txt">
+        <h2 id="case-h">アクティブ顧客が、30人から300人に。</h2>
+        <p>日本国内で販売する、Shopifyのペットフードブランドの実績です。購入後のメールとキャンペーンを12ヶ月続けました。アメリカ向けの販売でも、同じ考え方で購入後の流れを作ります。</p>
+        <dl class="pl-facts">
+          <div><dt>月間解約率</dt><dd>15% → 9%</dd></div>
+          <div><dt>期間</dt><dd>12ヶ月</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-sec" id="fees" aria-labelledby="fees-h">
+    <div class="pl-sec-head">
+      <h2 id="fees-h" class="pl-h2">費用は、<span>始める前にお伝えします。</span></h2>
+    </div>
+    <dl class="ue-fees">
+      <div><dt>Shopifyストア</dt><dd>内容に合わせたお見積もりです。制作範囲と金額を、着手前にメールでお送りします。</dd></div>
+      <div><dt>メールの構築と運用</dt><dd>構築は<strong>通常 $1,500〜$3,000 から</strong>。その後の運用は月額契約です。どちらの金額も、着手前にメールでお伝えします。</dd></div>
+      <div><dt>広告</dt><dd>月間広告費に対する一定の割合です。料率は始める前に決めます。</dd></div>
+    </dl>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="how-h">
+    <div class="pl-sec-head">
+      <h2 id="how-h" class="pl-h2">ご相談から公開まで</h2>
+    </div>
+    <ol class="pl-track wb-track3" data-pl-track>
+      <li><h3>フォームを送る</h3><p>商品のこと、いまの販売状況、困っていることをお聞かせください。1分ほどで終わります。営業のお電話はしません。</p></li>
+      <li><h3>メールでご提案</h3><p>いまのストアやメールを確認し、どこから始めるとよいかと、費用をお伝えします。やり取りは日本語です。</p></li>
+      <li><h3>制作と公開</h3><p>公開前に一緒に確認します。英語の文章には、何を書いているかがわかる日本語の説明を付けます。</p></li>
+    </ol>
+  </section>
+
+  <section class="pl-sec pl-sec--line pl-sec--faq" aria-labelledby="faq-h">
+    <div class="pl-sec-head">
+      <h2 id="faq-h" class="pl-h2">日本のブランドの方から<span>よくいただく質問。</span></h2>
+    </div>
+    <div class="pl-faq">
+      <details><summary>まだアメリカで販売していなくても相談できますか？</summary><p>はい。これから始める段階でもご相談いただけます。いまの準備の状況をうかがって、先に決めておくことからお伝えします。</p></details>
+      <details><summary>日本に会社があるままでも依頼できますか？</summary><p>はい。日本の会社からのご依頼も受けています。hanjoはロサンゼルスを拠点に、日本語でやり取りします。</p></details>
+      <details><summary>日本向けのShopifyストアがあります。作り直しが必要ですか？</summary><p>必ずしも必要ではありません。いまのストアに英語とドル表示を加える方法と、アメリカ向けのストアを分ける方法があります。商品数や配送方法をうかがって、合うほうをご提案します。</p></details>
+      <details><summary>輸出入の手続きや、税金、商品の規制も相談できますか？</summary><p>関税、売上税、食品や化粧品などの規制、物流の手配は、hanjoでは承っていません。それぞれの専門家にご確認ください。hanjoが担当するのは、ストア、文章、広告、メールです。</p></details>
+      <details><summary>英語の問い合わせ対応もお願いできますか？</summary><p>お客様への個別の返信は承っていません。よくある質問のページや、注文後の案内メールを英語で整えて、問い合わせが減るようにします。</p></details>
+      <details><summary>どれくらいで始められますか？</summary><p>メールの構築は、開始から3〜5週間が目安です。ストアは商品数と制作範囲によって変わるため、着手前にスケジュールをお伝えします。</p></details>
+    </div>
+  </section>
+
+  <section class="pl-cta">
+    <h2><span>ブランドのことを、</span> <em>日本語でお聞かせください。</em></h2>
+    <p>フォームは1分ほどで終わります。メールで、日本語でご返信します。</p>
+    <a href="/ja/contact/" class="pl-btn pl-btn--light">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </section>
+</main>
+  <footer class="sf">
+    <div class="sf-inner">
+      <div class="sf-row">
+        <a href="/ja/" class="sf-logo" aria-label="hanjo"><img src="/hanjo-logo.svg" alt="hanjo" height="20" /></a>
+        <div class="sf-links" role="navigation" aria-label="Footer">
+          <a href="/ja/crm/">CRM</a>
+          <a href="/ja/web/">Web</a>
+          <a href="/ja/ads/">Ads</a>
+          <a href="/ja/recovery/">Recovery</a>
+          <a href="/ja/about/" data-i18n="footer-about">会社概要</a>
+          <a href="/ja/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="sf-row sf-legal">
+        <span data-i18n="footer-copy">© 2026 hanjo · ロサンゼルス</span>
+        <div class="sf-legal-links">
+          <a href="/ja/terms/" data-i18n="footer-terms">利用規約</a>
+          <a href="/ja/privacy/" data-i18n="footer-privacy">プライバシーポリシー</a>
+          <a href="/ja/accessibility/" data-i18n="footer-a11y">アクセシビリティ</a>
+          <a class="ft-lang" href="https://hanjo.ai/en/crm/">English / 日本語</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const T = {
+      "en": {
+        "faq-label": "Common questions",
+        "faq-h2": "What clients ask <span>before we start.</span>",
+        "faq-1-h": "What kinds of sites do you build?",
+        "faq-1-p": "Websites, booking pages, campaign and ad landing pages, and Shopify stores, including new builds and migrations. Structure, copy, design, and code are all handled in house.",
+        "faq-2-h": "Do you work in English and Japanese?",
+        "faq-2-p": "Yes. Page structure and copy are written in natural English and Japanese rather than translated after the fact, so both versions read like they were written first.",
+        "faq-3-h": "How long does a build take?",
+        "faq-3-p": "Most sites launch within a few weeks. Landing pages and small sites are quick; larger builds and stores are scoped clearly up front so you know the timeline before work starts.",
+        "faq-4-h": "What does it cost?",
+        "faq-4-p": "It depends on the scope. Tell us what you need through the contact form, and we email you a clear scope and price before any work starts.",
+        "faq-5-h": "Do you use templates or page builders?",
+        "faq-5-p": "No. Every site gets an original design that fits the brand rather than a theme, built with clean, fast code. Mobile-first, with SEO basics, analytics, and contact forms wired in.",
+        "faq-6-h": "Can you migrate an existing Shopify store?",
+        "faq-6-p": "Yes. We handle new builds and migrations, including product pages, checkout, payments, and shipping, set up to sell in the US market. hanjo is a Shopify Partner.",
+        "faq-7-h": "What happens after launch?",
+        "faq-7-p": "Updates, seasonal banners, and A/B tests on what visitors tap are part of the service. You are not left with a site you cannot touch.",
+        "faq-8-h": "Can you build a booking page on Square?",
+        "faq-8-p": "Yes. We build booking pages on Square Appointments with your services, add-ons, staff, and prices, in the same look as your site. Bookings, payments, and your calendar stay in Square.",
+        "faq-9-h": "Are your sites accessible?",
+        "faq-9-p": "Yes. We build to WCAG 2.1 AA and run automated accessibility checks on phone and desktop before changes go live, so visitors can book with a keyboard or a screen reader.",
+        "skip": "Skip to content",
+            "crumb": "← All services",
+            "announce": "<strong>Now taking new clients.</strong> Free 30-minute consultation, in English or Japanese.",
+            "nav-avail": "Taking new clients",
+            "lang-toggle": "JP",
+            "nav-cta": "Free consultation <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "hero-cta": "Start with a free consultation <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "pf-scope": "Websites, landing pages, and online stores",
+            "inc-label": "What you get",
+            "how-label": "How it works",
+            "how-h2": "Simple to start. <span>No sales call.</span>",
+            "cta-h-1": "Ready when you are.",
+            "cta-h-2": "Let's talk about your project.",
+            "where-h": "One part of <span>one loop.</span>",
+            "where-p": "Ads bring people in, and the site is where they decide to book or buy. After that, CRM brings them back and Recovery follows up with the ones who slipped away.",
+            "where-c": "You are here:",
+            "cta-p": "Tell us about your business and what you need. The form takes about a minute, and we reply by email, in English or Japanese.",
+            "cta-btn": "Start with a free consultation <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "cta-note": "No commitment. Just a conversation.",
+            "footer-about": "About Us",
+            "footer-terms": "Terms of Use",
+            "footer-privacy": "Privacy Policy",
+            "footer-a11y": "Accessibility",
+            "footer-copy": "© 2026 hanjo · Los Angeles",
+            "footer-name": "Kei Nakayama",
+            "footer-location": "Los Angeles, CA",
+            "ph-h1": "Websites and stores that earn&nbsp;trust<strong>and&nbsp;convert.</strong>",
+            "ph-lead": "hanjo Web covers everything your business shows the world: websites, booking pages, landing pages, and Shopify stores. Structure, copy, design, and code, in English and Japanese. No templates, no page builders, no agency layers.",
+            "inc-h2": "Everything a site needs, <span>from strategy to launch.</span>",
+            "wx-cap": "Custom-coded website, Square booking flow, and photo and video shoot for a Japanese head spa in Los Angeles. Redesigned in December 2026 to match the booking form, with prices and reviews up front.",
+            "proof": "We designed and built this site ourselves. We also work inside Shopify with Japanese DTC brands every day. <strong>What you're looking at is the portfolio.</strong>",
+            "price": "Landing pages and small sites are quick; larger builds and stores are scoped clearly up front. <strong>You'll have the price in writing before any work starts.</strong>",
+            "inc-1-h": "Structure & copywriting",
+            "inc-1-p": "What to say, and in what order. Page structure and words written to turn visitors into inquiries, in natural English and Japanese.",
+            "inc-2-h": "Custom design",
+            "inc-2-p": "An original design that fits your brand, not a theme. Mobile-first, fast, and consistent down to the details.",
+            "inc-3-h": "Build & launch",
+            "inc-3-p": "Clean, fast code with SEO basics, analytics, and contact forms wired in. Most sites launch within a few weeks.",
+            "inc-4-h": "Landing pages",
+            "inc-4-p": "Campaign and ad landing pages built around one goal: getting the visitor to book, buy, or inquire.",
+            "inc-5-h": "Shopify stores",
+            "inc-5-p": "New builds and migrations: product pages, checkout, payments, and shipping, ready to sell in the US market.",
+            "inc-6-h": "Subscriptions & retention hooks",
+            "inc-6-p": "Subscription setup plus the skip/pause/cancel-save logic that protects recurring revenue, wired into hanjo CRM.",
+            "inc-7-h": "After launch",
+            "inc-7-p": "Updates, seasonal banners, gift card promotions, and A/B tests on what visitors tap. You're not left with a site you can't touch.",
+            "inc-8-h": "Booking pages",
+            "inc-8-p": "Booking flows built on Square Appointments, with your services, add-ons, and staff in the same look as your site. Bookings still land in your Square calendar. On Square, the booking page comes free with <a href=\"/recovery/\">hanjo Recovery</a>.",
+            "inc-9-h": "Accessibility",
+            "inc-9-p": "Built to WCAG 2.1 AA, with automated checks on phone and desktop before changes go live. Visitors can book with a keyboard or a screen reader.",
+            "how-1-h": "Tell us what you need",
+            "how-1-p": "Send the short form with what the site needs to do and any sites you like. We reply by email, in English or Japanese.",
+            "how-2-h": "Proposal & design",
+            "how-2-p": "We email you a clear scope, a price, and a design direction to react to. We iterate until it feels right.",
+            "how-3-h": "Build & launch",
+            "how-3-p": "We build it, review it with you, and take it live with analytics running."
+      },
+      "ja": {
+        "faq-label": "よくあるご質問",
+        "faq-h2": "よくいただく、<span>7つの質問。</span>",
+        "faq-1-h": "どんなサイトをつくれますか？",
+        "faq-1-p": "コーポレートサイト、予約ページ、広告用のランディングページ、Shopifyストア。新規構築も、既存サイトからの移行も対応します。構成・原稿・デザイン・実装まで一貫して社内で行います。",
+        "faq-2-h": "英語と日本語の両方に対応していますか？",
+        "faq-2-p": "はい。あとから翻訳するのではなく、それぞれの言語で構成と原稿を書き起こします。どちらも、はじめからその言語で書かれた文章になります。",
+        "faq-3-h": "公開までどれくらいかかりますか？",
+        "faq-3-p": "多くのサイトは数週間で公開できます。ランディングページや小規模サイトは短期間、大規模な構築やストアは着手前に範囲とスケジュールをお伝えします。",
+        "faq-4-h": "費用はどれくらいですか？",
+        "faq-4-p": "制作範囲によって変わります。フォームからご要望をお送りいただければ、着手前に範囲と金額をメールでお伝えします。",
+        "faq-5-h": "テンプレートやページビルダーは使いますか？",
+        "faq-5-p": "使いません。テーマの流用ではなく、ブランドに合わせたオリジナルデザインを、軽量で速いコードで実装します。モバイル優先で、SEOの基本設定・アナリティクス・お問い合わせフォームまで組み込みます。",
+        "faq-6-h": "既存のShopifyストアの移行もできますか？",
+        "faq-6-p": "はい。商品ページ、チェックアウト、決済、配送設定まで、米国市場で販売できる状態に整えます。hanjoはShopifyパートナーです。",
+        "faq-7-h": "公開後のサポートはありますか？",
+        "faq-7-p": "あります。更新や季節のバナー、どちらがよくタップされるかのABテストまで継続して対応します。手を入れられないサイトをお渡しして終わりにはしません。",
+        "faq-8-h": "Squareの予約ページも作れますか？",
+        "faq-8-p": "はい。Square予約と連携し、メニュー・オプション・担当者・料金を、サイトと同じデザインの予約ページにまとめます。予約・決済・カレンダーはこれまで通りSquareで管理できます。",
+        "faq-9-h": "アクセシビリティには対応していますか？",
+        "faq-9-p": "はい。WCAG 2.1 AAに沿って制作し、公開前にスマホとパソコンの両方で自動チェックをかけます。キーボードだけでも、読み上げ機能でも予約まで進めます。",
+        "skip": "本文へスキップ",
+            "crumb": "← サービス一覧に戻る",
+            "announce": "<strong>新規のご相談を受付中。</strong>まずは30分の無料相談から。日本語・英語のどちらでも。",
+            "nav-avail": "新規受付中",
+            "lang-toggle": "EN",
+            "nav-cta": "無料相談 <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "hero-cta": "無料相談をはじめる <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "pf-scope": "ホームページも、ECサイトも。",
+            "inc-label": "サービス内容",
+            "how-label": "進め方",
+            "how-h2": "まずは<span>無料相談から。</span>",
+            "cta-h-1": "準備ができたら、",
+            "cta-h-2": "まずはご相談から。",
+            "where-h": "4つでひとつの流れ、<span>その中のWeb。</span>",
+            "where-p": "広告で出会ったお客様が、予約や購入を決める場所がWebサイトです。その先はCRMで再来につなげ、離れかけたお客様にはRecoveryでフォローを届けます。",
+            "where-c": "このページは",
+            "cta-p": "事業のことや、いま抱えている課題をお聞かせください。フォームは1分ほどで終わり、日本語または英語でメールにてご返信します。",
+            "cta-btn": "無料相談をはじめる <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg>",
+            "cta-note": "ご相談のみでも歓迎です",
+            "footer-about": "会社概要",
+            "footer-terms": "利用規約",
+            "footer-privacy": "プライバシーポリシー",
+            "footer-a11y": "アクセシビリティ",
+            "footer-copy": "© 2026 hanjo · ロサンゼルス",
+            "footer-name": "Kei Nakayama",
+            "footer-location": "ロサンゼルス",
+            "ph-h1": "信頼される見た目と、<strong>成果につながる導線を。</strong>",
+            "ph-lead": "hanjo Webは、ビジネスの「顔」となるすべてをお作りします。ホームページ、予約ページ、ランディングページ、そしてShopifyのECサイトまで。構成・文章・デザイン・実装を、日本語と英語の両方で一貫して手がけます。テンプレートの流用や外注には頼りません。",
+            "inc-h2": "戦略から公開まで、<span>サイトに必要なすべてを。</span>",
+            "wx-cap": "ロサンゼルスの日本式ヘッドスパ。Webサイトはテンプレートを使わずゼロから制作し、予約はSquareと連携。写真と動画の撮影も担当しました。2026年12月のリニューアルで見た目を予約フォームとそろえ、料金と口コミが先に目に入る構成にしました。",
+            "proof": "このサイトも、デザインからコードまで自分たちで作ったものです。日本のD2CブランドのShopifyも日々運用しています。<strong>いまご覧いただいているものが、そのままポートフォリオです。</strong>",
+            "price": "ランディングページや小規模なサイトは、短期間で公開できます。規模の大きな案件やECサイトも、着手前に明確なお見積りをご提示します。<strong>金額は、着手前に書面でお伝えします。</strong>",
+            "inc-1-h": "構成・コピーライティング",
+            "inc-1-p": "何を、どの順番で伝えるか。問い合わせにつながる構成と文章を、自然な日本語と英語で書きます。",
+            "inc-2-h": "オリジナルデザイン",
+            "inc-2-p": "テーマの流用ではなく、ブランドに合わせたオリジナルデザイン。モバイルファーストで、細部まで統一します。",
+            "inc-3-h": "実装・公開",
+            "inc-3-p": "表示の速いクリーンな実装。SEOの基本設定、アクセス解析、問い合わせフォームまで込みです。数週間で公開できることがほとんどです。",
+            "inc-4-h": "ランディングページ",
+            "inc-4-p": "広告・キャンペーン用のLPは「予約・購入・問い合わせ」というひとつのゴールに絞って設計します。",
+            "inc-5-h": "ShopifyのECサイト",
+            "inc-5-p": "新規構築も移行も。商品ページ、決済、配送設定まで、米国市場で売れる状態に整えます。",
+            "inc-6-h": "定期購入・リテンション連携",
+            "inc-6-p": "定期購入の設定と、スキップ・一時停止・解約防止のロジック。hanjo CRMと直結させます。",
+            "inc-7-h": "公開後のサポート",
+            "inc-7-p": "季節のバナーやギフトカードの告知、どちらがよくタップされるかのABテストまで、公開後の更新と改善にも対応します。「触れないサイト」を渡して終わり、にはしません。",
+            "inc-8-h": "予約ページ",
+            "inc-8-p": "Square予約と連携した予約フォームを、メニュー・オプション・担当者の選択までサイトと同じデザインで作ります。予約はこれまで通りSquareのカレンダーに入ります。Squareをお使いなら、<a href=\"/recovery/\">hanjo Recovery</a>で無料で導入できます。",
+            "inc-9-h": "アクセシビリティ",
+            "inc-9-p": "国際基準のWCAG 2.1 AAに沿って制作し、公開前にスマホとパソコンの両方で自動チェックをかけます。キーボードだけでも、読み上げ機能でも予約まで進めます。",
+            "how-1-h": "無料相談",
+            "how-1-p": "サイトの目的や参考サイトを、フォームからお送りください。日本語または英語で、メールにてご返信します。",
+            "how-2-h": "ご提案・デザイン",
+            "how-2-p": "制作範囲と金額、デザインの方向性をメールでご提示します。しっくりくるまで一緒に調整します。",
+            "how-3-h": "実装・公開",
+            "how-3-p": "実装後、一緒に確認して公開。アクセス解析も設定済みの状態で始められます。"
+      }
+};
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('hanjo-lang', lang);
+      const strings = T[lang];
+      Object.keys(strings).forEach(key => {
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach(el => {
+          el.innerHTML = strings[key];
+        });
+      });
+    }
+    function toggleLang() {
+      const next = document.documentElement.lang === 'en' ? 'ja' : 'en';
+      applyLang(next);
+      let rest = location.pathname.replace(/^\/(ja|en)(?=\/|$)/, '');
+      if (rest === '') rest = '/';
+      history.replaceState(null, '', '/' + next + rest + location.hash);
+      prefixInternalLinks(next);
+    }
+    function prefixInternalLinks(lang) {
+      document.querySelectorAll('a[href^="/"]').forEach(a => {
+        let href = a.getAttribute('href').replace(/^\/(ja|en)(?=\/|$)/, '');
+        if (href === '') href = '/';
+        a.setAttribute('href', '/' + lang + href);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-reveal],[data-reveal-stagger]').forEach(el => el.classList.add('revealed'));
+    }
+    window.setTimeout(() => {
+      document.querySelectorAll('[data-reveal]:not(.revealed),[data-reveal-stagger]:not(.revealed)').forEach(el => el.classList.add('revealed'));
+    }, 3000);
+
+    const langSeg = location.pathname.split('/')[1];
+    const langParam = new URLSearchParams(location.search).get('lang');
+    const forcedLang = (langSeg === 'ja' || langSeg === 'en') ? langSeg
+                     : (langParam === 'ja' || langParam === 'en') ? langParam : null;
+    const savedLang = localStorage.getItem('hanjo-lang');
+    if (forcedLang) applyLang(forcedLang);
+    else if (savedLang && savedLang !== 'en') applyLang(savedLang);
+    else if (!savedLang && (navigator.language || '').toLowerCase().startsWith('ja')) applyLang('ja');
+    if (langSeg === 'ja' || langSeg === 'en') prefixInternalLinks(langSeg);
+    (function () {
+      var cur = location.pathname.replace(/^\/(ja|en)(?=\/|$)/, '');
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        var href = a.getAttribute('href').replace(/^\/(ja|en)(?=\/|$)/, '');
+        if (href === '/' ? (cur === '/' || cur === '') : cur.indexOf(href) === 0) a.classList.add('active');
+      });
+    })();
+  </script>
+
+<script>
+  function toggleMenu() {
+    var m = document.getElementById('mobile-menu');
+    var b = document.querySelector('.nav-burger');
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    m.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+  (function () {
+    var cur = location.pathname.replace(/^\/(ja|en)(?=\/|$)/, '');
+    document.querySelectorAll('.mm-links a').forEach(function (a) {
+      var href = a.getAttribute('href').replace(/^\/(ja|en)(?=\/|$)/, '');
+      if (href === '/' ? (cur === '/' || cur === '') : cur.indexOf(href) === 0) a.classList.add('active');
+    });
+  })();
+</script>
+<script src="/motion.js" defer></script>
+</body>
+</html>
