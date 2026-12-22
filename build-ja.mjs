@@ -258,4 +258,57 @@ for (const page of PAGES) {
   );
   if (stats.unmatched.length) console.log(`    unmatched: ${stats.unmatched.join(", ")}`);
 }
+/*
+ * Pages that exist only in Japanese. The source in ja-only/ holds a <style> and
+ * a <main>; header, footer and scripts come from the built /ja/web/ page, so
+ * they stay identical. No hreflang: there is no English twin to point at.
+ */
+const JA_ONLY = {
+  salon: {
+    title: "アメリカの美容室・サロンの集客とSquare予約を日本語で | hanjo",
+    description: "アメリカの美容室・ヘッドスパ・エステ・ネイルサロンの集客を日本語で支援します。Squareにつながる予約フォーム、英語と日本語のホームページ、Google・Instagram広告、再来店のメールまで。予約フォームは初期費用・月額費用なしの成果報酬です。",
+    english: `${ORIGIN}/en/recovery/`,
+  },
+};
+
+for (const [page, head] of Object.entries(JA_ONLY)) {
+  const src = readFileSync(join("ja-only", `${page}.html`), "utf8");
+  const style = src.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const main = src.match(/<main[\s\S]*<\/main>/)[0];
+  const url = `${ORIGIN}/ja/${page}/`;
+  const swap = (html, re, value) => {
+    if (!re.test(html)) throw new Error(`${page}: nothing matches ${re}`);
+    return html.replace(re, value);
+  };
+  let html = readFileSync("ja/web/index.html", "utf8");
+  html = swap(html, /<main[\s\S]*<\/main>/, () => main);
+  html = swap(html, /<\/style>/, () => `${style}</style>`);
+  html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${head.title}</title>`);
+  for (const p of ["og:title", "twitter:title"]) html = swap(html, new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`), `$1${attr(head.title)}`);
+  for (const p of ["description", "og:description", "twitter:description"]) html = swap(html, new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`), `$1${attr(head.description)}`);
+  html = swap(html, /(<link rel="canonical" href=")[^"]*/, `$1${url}`);
+  html = swap(html, /(<meta property="og:url" content=")[^"]*/, `$1${url}`);
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^>]*>/g, "");
+
+  // Both language controls lead to the closest English page.
+  html = swap(html, /<a class="ft-lang"[^>]*>/, `<a class="ft-lang" href="${head.english}">`);
+  html = swap(html, /(<button class="lang-toggle" onclick=")[^"]*/, `$1location.href='${head.english}'`);
+
+  const faq = [...main.matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({
+    "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) },
+  }));
+  const ld = [
+    { "@context": "https://schema.org", "@type": "Service", name: "美容室・サロンの集客と予約の支援", description: head.description, url,
+      serviceType: "サロンの集客、予約フォーム、ホームページ制作", areaServed: { "@type": "Country", name: "United States" },
+      provider: { "@type": "Organization", name: "hanjo", url: ORIGIN } },
+    { "@context": "https://schema.org", "@type": "FAQPage", url, inLanguage: "ja", mainEntity: faq },
+  ];
+  let n = 0;
+  html = html.replace(/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/g, (_, a, z) => `${a}\n${JSON.stringify(ld[n++], null, 2)}\n  ${z}`);
+  if (n !== ld.length) throw new Error(`${page}: expected ${ld.length} JSON-LD blocks, found ${n}`);
+
+  mkdirSync(join("ja", page), { recursive: true });
+  writeFileSync(join("ja", page, "index.html"), html, "utf8");
+  console.log(`ja/${page}/index.html  Japanese only, ${faq.length} questions`);
+}
 console.log(`\n${PAGES.length} Japanese pages written, ${total} strings applied.`);

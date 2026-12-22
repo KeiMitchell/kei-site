@@ -1,0 +1,130 @@
+<style>
+    .pl .sl-hero { padding-bottom: 72px; }
+    .pl .pl-h2 span { display: block; }
+    .sl-board { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; padding: 40px 32px; background: #E8EBE4; border-radius: 4px; }
+    .sl-board img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 2px rgba(17,17,16,.06), 0 12px 32px -12px rgba(17,17,16,.18); }
+    .sl-board img + img { margin-top: 40px; }
+    .pl .sl-who2 { row-gap: 48px; }
+    .sl-case { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 56px; }
+    .sl-case .sl-work { padding: 32px; background: #E8EBE4; border-radius: 4px; }
+    .sl-case img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .sl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .sl-list li { padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 16px; line-height: 1.7; color: var(--muted); }
+    .sl-fees { margin: 56px 0 0; border-top: 1px solid var(--ink); }
+    .sl-fees > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 56px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
+    .sl-fees dt { font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+    .sl-fees dd { margin: 0; font-size: 16px; line-height: 1.8; color: var(--muted); }
+    .sl-fees strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 1023px) { .sl-case { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+    @media (max-width: 640px) {
+      .pl .sl-hero { padding-bottom: 48px; }
+      .sl-board { gap: 12px; padding: 20px 16px; }
+      .sl-board img + img { margin-top: 20px; }
+      .sl-case .sl-work { padding: 16px; }
+      .sl-fees > div { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
+<main class="pl">
+  <section class="pl-hero sl-hero" id="main" tabindex="-1">
+    <div class="pl-hero-txt">
+      <p class="pl-kicker">美容室・ヘッドスパ・エステ・ネイルサロンの方へ</p>
+      <h1 class="pl-h1">アメリカのサロンの<strong>集客と予約を、日本語で。</strong></h1>
+      <p class="pl-lede">予約フォーム、ホームページ、広告、メールとSMSのフォローまで。Squareなど、いまお使いの予約システムはそのままで始められます。</p>
+      <div class="pl-actions">
+        <a href="/ja/contact/" class="pl-btn">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#fees" class="pl-link">費用を見る</a>
+      </div>
+    </div>
+    <div class="pl-hero-vis">
+      <div class="sl-board">
+        <img src="/work/spa-form-treatments.jpg" alt="ヘッドスパの予約フォーム。写真、料金、所要時間を見ながら施術を選ぶ画面" width="480" height="1039">
+        <img src="/work/spa-form-addons.jpg" alt="ヘッドスパの予約フォーム。オプションを追加し、合計金額が表示されている画面" width="480" height="905">
+      </div>
+      <p class="pl-cap">ロサンゼルスの日本式ヘッドスパの予約フォーム。予約はお店のSquareに入ります。</p>
+    </div>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="why-h">
+    <div class="pl-sec-head">
+      <h2 id="why-h" class="pl-h2">お客様が離れやすいのは、<span>この3か所です。</span></h2>
+    </div>
+    <ul class="pl-who">
+      <li><h3>予約の途中</h3><p>メニューが多くて選べない。料金や所要時間がわからない。迷った方は、予約を終える前にページを閉じてしまいます。</p></li>
+      <li><h3>英語のお客様の入り口</h3><p>ホームページやメニューの説明が日本語中心だと、近くに住む英語のお客様には、何のお店なのかが伝わりません。</p></li>
+      <li><h3>初回のあと</h3><p>お帰りになったあとに連絡がなければ、次のご予約は、お客様が思い出してくださるのを待つだけになります。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="do-h">
+    <div class="pl-sec-head">
+      <h2 id="do-h" class="pl-h2">サロンのために、<span>hanjoができること。</span></h2>
+      <p class="pl-sub">全部をまとめて頼む必要はありません。いちばん困っているところから、ひとつずつ始められます。</p>
+    </div>
+    <ul class="pl-who sl-who2">
+      <li><h3>Squareにつながる予約フォーム</h3><p>写真、料金、所要時間、担当者、オプションを見ながら選べるフォームを、お店の雰囲気に合わせて作ります。予約はこれまで通りSquareのカレンダーに入ります。</p></li>
+      <li><h3>途中でやめた方へのご連絡</h3><p>受信に同意した方にだけ、SMSとメールでお送りします。リンクを開くと、選んでいた施術からそのまま予約を続けられます。</p></li>
+      <li><h3>英語と日本語のホームページ</h3><p>翻訳ではなく、それぞれの言語で文章を書き起こします。スマホで見やすく、予約まで迷わない構成にします。</p></li>
+      <li><h3>Google・Instagram広告</h3><p>クリックの数ではなく、実際に予約したお客様のデータをもとに、来てほしい方へ広告を届けます。</p></li>
+      <li><h3>また来ていただくためのメール</h3><p>ご来店のお礼とアフターケア、次のご来店時期のご案内、空き枠のお知らせを、受けた施術に合わせてお送りします。</p></li>
+      <li><h3>季節のお知らせとギフトカード</h3><p>ホリデーや母の日などに合わせて、サイトのバナーやギフトカードの告知を用意します。</p></li>
+    </ul>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="case-h">
+    <div class="pl-sec-head">
+      <h2 id="case-h" class="pl-h2">ロサンゼルスのヘッドスパで、<span>実際に使われています。</span></h2>
+    </div>
+    <div class="sl-case">
+      <div class="sl-work"><img src="/work/spa-hero-desktop.jpg" alt="ヘッドスパのホームページ。見出し、予約ボタン、料金が最初の画面に並ぶ" width="1440" height="900" loading="lazy"></div>
+      <ul class="sl-list">
+        <li>ホームページを、テンプレートを使わずにゼロから制作</li>
+        <li>Squareの手前に、サイトと同じデザインの予約フォームを設置</li>
+        <li>予約の途中でやめた方へのSMSとメールを運用</li>
+        <li>サイトに使う写真と動画も撮影</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pl-sec pl-sec--line" id="fees" aria-labelledby="fees-h">
+    <div class="pl-sec-head">
+      <h2 id="fees-h" class="pl-h2">費用は、<span>始める前にお伝えします。</span></h2>
+    </div>
+    <dl class="sl-fees">
+      <div><dt>予約フォームと、途中でやめた方へのご連絡</dt><dd><strong>初期費用も月額費用もかかりません。</strong>この仕組みから入った予約の一部を、成果報酬としていただきます。予約が入らなければ、お支払いはありません。</dd></div>
+      <div><dt>ホームページ</dt><dd>内容に合わせたお見積もりです。制作範囲と金額を、着手前にメールでお送りします。</dd></div>
+      <div><dt>広告</dt><dd>月間広告費に対する一定の割合です。料率は始める前に決めます。</dd></div>
+      <div><dt>また来ていただくためのメール</dt><dd>月額契約です。お客様の人数と内容をうかがって、金額をメールでお送りします。</dd></div>
+    </dl>
+  </section>
+
+  <section class="pl-sec pl-sec--line" aria-labelledby="how-h">
+    <div class="pl-sec-head">
+      <h2 id="how-h" class="pl-h2">ご相談から公開まで</h2>
+    </div>
+    <ol class="pl-track wb-track3" data-pl-track>
+      <li><h3>フォームを送る</h3><p>お店のことと、いま困っていることをお聞かせください。1分ほどで終わります。営業のお電話はしません。</p></li>
+      <li><h3>メールでご提案</h3><p>いまの予約ページを確認し、どこから直すとよいかと、費用をお伝えします。やり取りは日本語です。</p></li>
+      <li><h3>制作と公開</h3><p>公開前に一緒に確認します。予約フォームは、開始から2週間ほどで使い始められます。</p></li>
+    </ol>
+  </section>
+
+  <section class="pl-sec pl-sec--line pl-sec--faq" aria-labelledby="faq-h">
+    <div class="pl-sec-head">
+      <h2 id="faq-h" class="pl-h2">サロンの方から<span>よくいただく質問。</span></h2>
+    </div>
+    <div class="pl-faq">
+      <details><summary>Square以外の予約システムでも頼めますか？</summary><p>はい。Vagaro、Mindbody、Freshaなど、オンライン予約のあるお店なら導入できます。いちばん深く対応しているのはSquareです。システムごとにできることが違うので、始める前にお伝えします。</p></details>
+      <details><summary>ロサンゼルス以外のお店でも対応できますか？</summary><p>はい。拠点はロサンゼルスですが、アメリカ全土のお店に対応しています。ご相談から公開まで、メールで進められます。</p></details>
+      <details><summary>英語が得意ではありません。大丈夫ですか？</summary><p>大丈夫です。やり取りはすべて日本語で進めます。お客様に届く英語の文章は、こちらで書きます。</p></details>
+      <details><summary>いまのホームページを残したままでも頼めますか？</summary><p>はい。予約フォームだけの導入もできます。いまのホームページの予約ボタンから、新しいフォームにつなぎます。</p></details>
+      <details><summary>お客様にSMSを送っても問題ありませんか？</summary><p>お送りするのは、予約フォームで受信に同意した方だけです。どのメッセージも「STOP」と返信すれば、すぐに止められます。SMSのルールは州によって違うため、お店のある州に合わせて始める前に確認します。</p></details>
+      <details><summary>途中でやめることはできますか？</summary><p>予約フォームと途中でやめた方へのご連絡は、30日前にお知らせいただければ終了できます。長期契約の縛りはありません。</p></details>
+    </div>
+  </section>
+
+  <section class="pl-cta">
+    <h2><span>お店のことを、</span> <em>日本語でお聞かせください。</em></h2>
+    <p>フォームは1分ほどで終わります。メールで、日本語でご返信します。</p>
+    <a href="/ja/contact/" class="pl-btn pl-btn--light">無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </section>
+</main>
