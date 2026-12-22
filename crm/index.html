@@ -295,18 +295,18 @@
     .pl-sub strong { color: var(--ink); font-weight: 500; }
     .pl-lede strong { color: var(--ink); font-weight: 500; }
 
-    /* hero: the email collage sits in the visual column */
-    .pl-hero-vis .hero-collage { position: relative; height: min(680px, 74svh); overflow: hidden; }
-    .hc-inner { position: absolute; inset: 0; display: flex; gap: 24px; justify-content: center; }
-    .hc-col { flex: 0 1 46%; max-width: 300px; min-width: 0; }
-    .hc-col:first-child { margin-top: -30px; }
-    .hc-col:last-child { margin-top: -76px; }
-    .hero-collage::after {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(to bottom, var(--bg) 0%, rgba(245,244,240,0) 14%, rgba(245,244,240,0) 86%, var(--bg) 100%);
-    }
-    .ew-track { display: flex; flex-direction: column; gap: 22px; }
-    .ew-card { width: 100%; background-size: cover; background-position: top center; background-repeat: no-repeat; border-radius: 12px; box-shadow: 0 1px 2px rgba(17,17,16,.05), 0 24px 48px -24px rgba(17,17,16,.22), 0 0 0 1px var(--border); }
+    /* hero: one customer, two emails. Images are cropped to the email itself. */
+    .pl-hero .pl-h1 { font-size: clamp(42px, 5.2vw, 72px); line-height: 1.06; text-wrap: balance; }
+    html[lang="ja"] .pl-hero .pl-h1 { font-size: clamp(34px, 3.9vw, 56px); line-height: 1.32; }
+    .crm-duo { margin: 0; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; background: #E8ECE4; border-radius: 4px; }
+    .crm-duo > li { list-style: none; min-width: 0; }
+    .crm-duo > li + li { margin-top: 44px; }
+    .crm-step { margin: 0 0 12px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .crm-mail { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 40px -24px rgba(17,17,16,.35); }
+    .crm-mail::before { content: ''; display: block; background-size: 114.83% auto; background-repeat: no-repeat; }
+    .crm-mail--first::before { aspect-ratio: 418/503; background-image: url(/email-showcase/velour-welcome.jpg); background-position: 50% 3.28%; }
+    .crm-mail--second::before { aspect-ratio: 418/503; background-image: url(/email-showcase/andew-product.jpg); background-position: 50% 4.68%; }
+    .crm-cap { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
     /* hero stats: a quiet ledger row under the actions */
     .hero-stats { margin-top: 44px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
@@ -393,7 +393,6 @@
     .testimonial-attr-name { color: var(--ink); font-weight: 600; }
 
     @media (max-width: 1023px) {
-      .pl-hero-vis .hero-collage { height: 440px; }
       .testimonial { margin-left: 0; }
     }
     @media (max-width: 767px) {
@@ -407,10 +406,9 @@
       .testimonial { margin-top: 48px; }
     }
     @media (max-width: 559px) {
-      .pl-hero-vis .hero-collage { height: 300px; }
-      .hc-inner { gap: 16px; }
-      .hc-col:first-child { margin-top: -12px; }
-      .hc-col:last-child { margin-top: -38px; }
+      .crm-duo { padding: 16px; gap: 14px; }
+      .crm-duo > li + li { margin-top: 24px; }
+      .crm-step { font-size: 13px; }
       .hero-stats { margin-top: 32px; }
       .hstat-num { font-size: 22px; }
       .hstat-label { font-size: 11.5px; }
@@ -642,15 +640,9 @@
   <section class="pl-hero" id="main" tabindex="-1">
     <div class="pl-hero-txt">
       <a href="/#services" class="pl-crumb crumb" data-i18n="crumb">← All services</a>
-      <h1 class="pl-h1" data-i18n="hero-h1">
-        You work hard to bring<br>customers&nbsp;in.
-        <strong>Email should keep&nbsp;them.</strong>
-      </h1>
+      <h1 class="pl-h1" data-i18n="hero-h1">Email that earns <strong>the second order.</strong></h1>
 
-      <p class="pl-lede" data-i18n="hero-desc">
-        Every customer who leaves, you paid to acquire. Then you pay again to replace them. We build the email and SMS flows that bring them back instead, tuned for DTC brands on Shopify.
-        <strong>Fix retention, and acquisition finally starts to compound.</strong>
-      </p>
+      <p class="pl-lede" data-i18n="hero-desc">You already paid to win each customer. We plan, write, and build the email and SMS that bring them back, for brands on Shopify.</p>
 
       <div class="pl-actions">
         <a href="/contact/" class="pl-btn" data-i18n="hero-cta">
@@ -685,22 +677,19 @@
       </div>
     </div>
 
-    <!-- Email collage -->
+    <!-- One customer, two emails -->
     <div class="pl-hero-vis">
-      <div class="hero-collage" aria-hidden="true">
-        <div class="hc-inner">
-        <div class="hc-col"><div class="ew-track">
-          <div class="ew-card" style="aspect-ratio:480/914;background-image:url(/email-showcase/mon-campaign.jpg)"></div>
-          <div class="ew-card" style="aspect-ratio:480/1023;background-image:url(/email-showcase/mira-welcome.jpg)"></div>
-          <div class="ew-card" style="aspect-ratio:480/866;background-image:url(/email-showcase/andew-product.jpg)"></div>
-        </div></div>
-        <div class="hc-col"><div class="ew-track">
-          <div class="ew-card" style="aspect-ratio:480/1188;background-image:url(/email-showcase/andew-welcome.jpg)"></div>
-          <div class="ew-card" style="aspect-ratio:480/1136;background-image:url(/email-showcase/mon-newspaper.jpg)"></div>
-          <div class="ew-card" style="aspect-ratio:480/1005;background-image:url(/email-showcase/mira-replen.jpg)"></div>
-        </div></div>
-        </div>
-      </div>
+      <ul class="crm-duo wx-board">
+        <li>
+          <p class="crm-step" data-i18n="duo-1">Wins the first order</p>
+          <span class="crm-mail crm-mail--first" aria-hidden="true"></span>
+        </li>
+        <li>
+          <p class="crm-step" data-i18n="duo-2">Wins the second order</p>
+          <span class="crm-mail crm-mail--second" aria-hidden="true"></span>
+        </li>
+      </ul>
+      <p class="crm-cap" data-i18n="duo-cap">Sample emails designed by hanjo for a fictional brand.</p>
     </div>
 
     <div class="pl-tools" aria-label="Email platforms">
@@ -955,9 +944,12 @@
         'lang-toggle':      'JP',
         'nav-cta':          'Free consultation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'chip-avail':       '2 spots open',
-        'hero-h1':          'You work hard to bring<br>customers&nbsp;in.\n        <strong>Email should keep&nbsp;them.</strong>',
+        'duo-1':            'Wins the first order',
+        'duo-2':            'Wins the second order',
+        'duo-cap':            'Sample emails designed by hanjo for a fictional brand.',
+        'hero-h1':          'Email that earns <strong>the second order.</strong>',
         'hero-byline':      'Kei Nakayama &nbsp;·&nbsp; Los Angeles, CA',
-        'hero-desc':        'Every customer who leaves, you paid to acquire. Then you pay again to replace them. We build the email and SMS flows that bring them back instead, tuned for DTC brands on Shopify.\n        <strong>Fix retention, and acquisition finally starts to compound.</strong>',
+        'hero-desc':        'You already paid to win each customer. We plan, write, and build the email and SMS that bring them back, for brands on Shopify.',
         'hero-cta':         'Start with a free consultation <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'hero-see-work':    'See how the journey works',
         'proof-1-label':    'Revenue recovered / month',
@@ -1056,9 +1048,12 @@
         'lang-toggle':      'EN',
         'nav-cta':          '無料相談 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'chip-avail':       '残り2社限定',
-        'hero-h1':          '一度きりの来訪客を\n        <strong>リピート顧客に。</strong>',
+        'duo-1':            '1回目の注文へ',
+        'duo-2':            '2回目の注文へ',
+        'duo-cap':            'hanjoが制作したデザイン見本です。ブランド名は架空のものです。',
+        'hero-h1':          '2回目の注文は、<strong>メールでつくる。</strong>',
         'hero-byline':      'Kei Nakayama &nbsp;·&nbsp; ロサンゼルス、CA',
-        'hero-desc':        '費用をかけて獲得した顧客が、リピートせずに離れていく。その穴を埋めるのがメールです。ShopifyのDTCブランド向けに、コピー・デザイン・フロー構築を丸ごと担当します。\n        <strong>リテンションを整えれば、獲得コストが初めて積み重なっていきます。</strong>',
+        'hero-desc':        '広告費をかけて出会ったお客様に、もう一度買っていただく。Shopifyのブランド向けに、メールとSMSの企画、文章、デザイン、設定まで引き受けます。',
         'hero-cta':         '無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'hero-see-work':    'その仕組みを見る',
         'proof-1-label':    '月あたり回収できる売上',
