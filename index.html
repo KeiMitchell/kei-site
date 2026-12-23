@@ -2897,7 +2897,8 @@
           heroRing.classList.add('is-play');
           var busy = true;
           heroRing.addEventListener('animationend', function (e) { if (e.target.classList.contains('pl-token')) busy = false; });
-          heroRing.addEventListener('mouseenter', function () {
+          /* with a mouse, the pointer leads the customer instead (motion.js) */
+          if (!matchMedia('(hover: hover) and (pointer: fine)').matches) heroRing.addEventListener('mouseenter', function () {
             if (busy) return;
             busy = true;
             heroRing.classList.remove('is-play'); void heroRing.offsetWidth; heroRing.classList.add('is-play');

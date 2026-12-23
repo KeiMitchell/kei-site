@@ -100,75 +100,102 @@
   }
 })();
 
-/* Pill: the mark from the logo follows the pointer. It leans and stretches with
-   speed, opens into words over work and the main button, and steps aside for
-   links and form fields so it never covers what someone is reading. */
+/* Hero loop: the pointer leads the customer round. They glide along the ring
+   toward the pointer; each station lights and shows its moment as they arrive.
+   Let go and they come back to the start. */
 (function () {
-  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ring = document.querySelector('.pl-ring--hero');
+  if (!ring || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var WORDS = {
-    en: { work: 'Take a look', talk: 'We reply by email' },
-    ja: { work: '中身を見る', talk: 'メールでお返事します' }
-  };
-  var pill = document.createElement('div');
-  pill.className = 'm-pill';
-  pill.setAttribute('aria-hidden', 'true');
-  pill.innerHTML = '<div class="m-pill-in"><span></span></div>';
-  var box = pill.firstChild, word = box.firstChild;
-  document.body.appendChild(pill);
+  var area = ring.closest('.pl-hero') || ring;
+  var token = ring.querySelector('.pl-token'), arc = ring.querySelector('.pl-ring-prog');
+  var nodes = ring.querySelectorAll('.pl-node'), cards = ring.querySelectorAll('.pl-msg');
+  var at = 0, want = 0, near = -1, speed = 0, led = false, raf = 0, last = 0;     /* at, want: turns, 0 = Ads, clockwise */
 
-  var tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0, seen = false, open = false, press = 1, width = 10, dock = null;
-
-  function dark(el) {
-    for (; el && el.nodeType === 1; el = el.parentElement) {
-      var c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
-      if (c.length >= 3 && (c.length < 4 || c[3] > 0.6)) return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 < 110;
+  function gap(a, b) { return ((((b - a) % 1) + 1.5) % 1) - 0.5; }      /* the shorter way round */
+  function station(n) {
+    if (n === near) return;
+    near = n;
+    nodes.forEach(function (el, i) { el.classList.toggle('is-near', i === n); });
+    cards.forEach(function (el, i) { el.classList.toggle('is-near', i === n); });
+  }
+  /* take over mid-trip without a jump: start from wherever the trip had got to */
+  function take() {
+    if (ring.classList.contains('is-play')) {
+      var m = getComputedStyle(token).transform.match(/matrix\(([^)]+)\)/);
+      if (m) { m = m[1].split(','); at = Math.atan2(+m[1], +m[0]) / 6.28319; }
+      arc.style.strokeDashoffset = getComputedStyle(arc).strokeDashoffset;
+      ring.classList.remove('is-play');
+      void ring.offsetWidth;
+      arc.style.transition = 'stroke-dashoffset .7s cubic-bezier(.2, .8, .2, 1)';
+      arc.style.strokeDashoffset = '0';
     }
-    return false;
+    led = true;
+    station(((Math.round(at * 4) % 4) + 4) % 4);
+    ring.classList.add('is-led');
   }
-  function look(el) {
-    if (!el || !el.closest) return;
-    var talk = el.closest('.pl-btn[href*="/contact"], .nav-cta[href*="/contact"]');
-    var work = !talk && el.closest('[data-m-read]');
-    var aside = !talk && !work && el.closest('a, button, input, textarea, select, label, summary, iframe');
-    var w = WORDS[document.documentElement.lang === 'ja' ? 'ja' : 'en'];
-    open = !!(talk || work);
-    dock = talk || null;                      /* beside a button, sit just under it */
-    if (open) { word.textContent = talk ? w.talk : w.work; width = word.offsetWidth; } else width = 10;
-    box.style.width = width + 'px';
-    pill.classList.toggle('is-open', open);
-    pill.classList.toggle('is-hidden', !!aside);
-    pill.classList.toggle('is-light', dark(talk ? talk.parentElement : el));
+  /* a spring with no bounce: picks up speed gently and settles gently */
+  function step(now) {
+    var t = Math.min(0.034, (now - last) / 1000 || 0.016), w = led ? 9 : 6; last = now;
+    var d = gap(at, want), done = Math.abs(d) < 0.0006 && Math.abs(speed) < 0.004;
+    speed = done ? 0 : (speed + w * w * d * t) / (1 + 2 * w * t);
+    at = done ? want : at + speed * t;
+    token.style.transform = 'rotate(' + (at * 360).toFixed(2) + 'deg)';
+    if (led) for (var i = 0; i < 4; i++) if (Math.abs(gap(at, i / 4)) < 0.07) station(i);
+    raf = done ? 0 : requestAnimationFrame(step);
   }
-  function frame(now) {
-    var dt = Math.min(2, (now - last) / 16.7 || 1); last = now;
-    var h = open ? 34 : 22;
-    var gx = tx + 16, gy = ty + 18;
-    if (gx + width > innerWidth - 8) gx = tx - 12 - width;
-    if (dock) gy = dock.getBoundingClientRect().bottom + 8;
-    if (gy + h > innerHeight - 8) gy = (dock ? dock.getBoundingClientRect().top - 8 : ty - 12) - h;
-    var k = 1 - Math.pow(0.8, dt);
-    vx = (gx - x) * k; vy = (gy - y) * k;
-    x += vx; y += vy; press += (1 - press) * k;
-    var speed = Math.min(1, Math.hypot(vx, vy) / 38);
-    var lean = open ? 0 : Math.atan2(vy, vx) * 57.3 + 90;
-    if (lean > 90) lean -= 180;
-    var pull = open ? 0 : speed;
-    pill.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (lean * Math.min(1, pull * 2.5)).toFixed(1) + 'deg) scale(' + ((1 - pull * 0.35) * press).toFixed(3) + ',' + ((1 + pull * 0.9) * press).toFixed(3) + ')';
-    var busy = Math.abs(gx - x) + Math.abs(gy - y) > 0.2 || 1 - press > 0.005;
-    raf = busy ? requestAnimationFrame(frame) : 0;
-  }
-  function go() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function go() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+  function leave() { if (!led) return; led = false; want = 0; near = -1; ring.classList.remove('is-led'); go(); }
 
-  addEventListener('pointermove', function (e) {
+  area.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
-    tx = e.clientX; ty = e.clientY;
-    if (!seen) { seen = true; x = tx + 16; y = ty + 18; look(e.target); }
-    pill.classList.add('is-on'); go();
+    var r = ring.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+    var far = Math.sqrt(dx * dx + dy * dy) / r.width;
+    if (far > 0.62) { leave(); return; }
+    if (far < 0.1) return;                                              /* too close to the middle to mean a direction */
+    if (!led) take();
+    want = Math.atan2(dx, -dy) / 6.28319;
+    go();
   }, { passive: true });
-  document.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') { look(e.target); go(); } }, { passive: true });
-  addEventListener('pointerdown', function () { press = 0.8; go(); }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', function () { pill.classList.remove('is-on'); seen = false; });
+  area.addEventListener('pointerleave', leave);
+})();
+
+/* Answers: a Q&A answer glides open and closed instead of snapping. A second
+   click mid-way turns it round from where it is. */
+(function () {
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  var EASE = 'cubic-bezier(.32, .72, 0, 1)';
+  document.querySelectorAll('.pl-faq details').forEach(function (item) {
+    var head = item.querySelector('summary'), run = null, opening = item.open;
+    if (!head) return;
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      var from = item.offsetHeight, words = [].filter.call(item.children, function (c) { return c !== head; });
+      var shown = run && words[0] ? +getComputedStyle(words[0]).opacity : (item.open ? 1 : 0);
+      if (run) run.forEach(function (a) { a.cancel(); });
+      opening = item.open ? !opening : true;
+      item.open = true;
+      item.classList.toggle('is-closing', !opening);
+      var edge = item.offsetHeight - item.clientHeight;
+      var to = opening ? item.offsetHeight : head.offsetHeight + edge;
+      var time = Math.round(Math.min(560, 380 + Math.abs(to - from) * 0.6));
+      item.style.overflow = 'hidden';
+      item.style.boxSizing = 'border-box';
+      run = [item.animate({ height: [from + 'px', to + 'px'] }, { duration: time, easing: EASE, fill: 'forwards' })];
+      words.forEach(function (w) {
+        run.push(w.animate({ opacity: [shown, opening ? 1 : 0] }, { duration: opening ? time : time * 0.5, easing: 'ease', fill: 'forwards' }));
+      });
+      var mine = run;
+      run[0].onfinish = function () {
+        if (run !== mine) return;
+        if (!opening) item.open = false;
+        item.classList.remove('is-closing');
+        item.style.overflow = item.style.boxSizing = '';
+        run = null;
+        mine.forEach(function (a) { a.cancel(); });
+      };
+    });
+  });
 })();
 
 /* Header: hairline appears once the page moves */
