@@ -100,6 +100,77 @@
   }
 })();
 
+/* Pill: the mark from the logo follows the pointer. It leans and stretches with
+   speed, opens into words over work and the main button, and steps aside for
+   links and form fields so it never covers what someone is reading. */
+(function () {
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var WORDS = {
+    en: { work: 'Take a look', talk: 'We reply by email' },
+    ja: { work: '中身を見る', talk: 'メールでお返事します' }
+  };
+  var pill = document.createElement('div');
+  pill.className = 'm-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  pill.innerHTML = '<div class="m-pill-in"><span></span></div>';
+  var box = pill.firstChild, word = box.firstChild;
+  document.body.appendChild(pill);
+
+  var tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0, seen = false, open = false, press = 1, width = 10, dock = null;
+
+  function dark(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      var c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (c.length >= 3 && (c.length < 4 || c[3] > 0.6)) return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 < 110;
+    }
+    return false;
+  }
+  function look(el) {
+    if (!el || !el.closest) return;
+    var talk = el.closest('.pl-btn[href*="/contact"], .nav-cta[href*="/contact"]');
+    var work = !talk && el.closest('[data-m-read]');
+    var aside = !talk && !work && el.closest('a, button, input, textarea, select, label, summary, iframe');
+    var w = WORDS[document.documentElement.lang === 'ja' ? 'ja' : 'en'];
+    open = !!(talk || work);
+    dock = talk || null;                      /* beside a button, sit just under it */
+    if (open) { word.textContent = talk ? w.talk : w.work; width = word.offsetWidth; } else width = 10;
+    box.style.width = width + 'px';
+    pill.classList.toggle('is-open', open);
+    pill.classList.toggle('is-hidden', !!aside);
+    pill.classList.toggle('is-light', dark(talk ? talk.parentElement : el));
+  }
+  function frame(now) {
+    var dt = Math.min(2, (now - last) / 16.7 || 1); last = now;
+    var h = open ? 34 : 22;
+    var gx = tx + 16, gy = ty + 18;
+    if (gx + width > innerWidth - 8) gx = tx - 12 - width;
+    if (dock) gy = dock.getBoundingClientRect().bottom + 8;
+    if (gy + h > innerHeight - 8) gy = (dock ? dock.getBoundingClientRect().top - 8 : ty - 12) - h;
+    var k = 1 - Math.pow(0.8, dt);
+    vx = (gx - x) * k; vy = (gy - y) * k;
+    x += vx; y += vy; press += (1 - press) * k;
+    var speed = Math.min(1, Math.hypot(vx, vy) / 38);
+    var lean = open ? 0 : Math.atan2(vy, vx) * 57.3 + 90;
+    if (lean > 90) lean -= 180;
+    var pull = open ? 0 : speed;
+    pill.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (lean * Math.min(1, pull * 2.5)).toFixed(1) + 'deg) scale(' + ((1 - pull * 0.35) * press).toFixed(3) + ',' + ((1 + pull * 0.9) * press).toFixed(3) + ')';
+    var busy = Math.abs(gx - x) + Math.abs(gy - y) > 0.2 || 1 - press > 0.005;
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  function go() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY;
+    if (!seen) { seen = true; x = tx + 16; y = ty + 18; look(e.target); }
+    pill.classList.add('is-on'); go();
+  }, { passive: true });
+  document.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') { look(e.target); go(); } }, { passive: true });
+  addEventListener('pointerdown', function () { press = 0.8; go(); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { pill.classList.remove('is-on'); seen = false; });
+})();
+
 /* Header: hairline appears once the page moves */
 (function () {
   var nav = document.querySelector('body > nav');

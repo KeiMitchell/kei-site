@@ -8,7 +8,11 @@
    5. Loop     the four-service loop: one trip round, stopping at each station
    6. Reveal   a result or a process line arrives once as it scrolls in
 
-   Transform and opacity only. No loops, no shine, no cursor effects.
+   7. Pill     the mark from the logo follows the pointer and opens into a
+               few useful words over work and the main button (mouse only)
+
+   Transform and opacity only, except the pill's own small box. No loops,
+   no shine, no glow.
    Everything here is off under prefers-reduced-motion. */
 
 :root { --m-ease: cubic-bezier(.2, .8, .2, 1); }
@@ -154,3 +158,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 7. Pill: the logo mark follows the pointer (motion.js). The real cursor stays. */
+.m-pill { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+.m-pill.is-on { opacity: 1; }
+.m-pill.is-hidden { opacity: 0; }
+.m-pill-in { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 10px; height: 22px; border-radius: 99px; overflow: hidden; background: #3A5C45; color: #fff; transition: width .38s var(--m-ease), height .38s var(--m-ease), background .25s, color .25s; }
+.m-pill.is-light .m-pill-in { background: #F5F4F0; color: #24352B; }
+.m-pill.is-open .m-pill-in { height: 34px; }
+.m-pill-in span { flex: none; padding: 0 15px; font: 600 13.5px/1 Inter, 'Noto Sans JP', sans-serif; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.m-pill.is-open .m-pill-in span { opacity: 1; transition: opacity .25s .12s; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .m-pill { display: none; } }
