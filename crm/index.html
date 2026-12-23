@@ -306,6 +306,10 @@
     .crm-mail::before { content: ''; display: block; background-size: 114.83% auto; background-repeat: no-repeat; }
     .crm-mail--first::before { aspect-ratio: 418/503; background-image: url(/email-showcase/velour-welcome.jpg); background-position: 50% 3.28%; }
     .crm-mail--second::before { aspect-ratio: 418/503; background-image: url(/email-showcase/andew-product.jpg); background-position: 50% 4.68%; }
+    /* pointer: the two emails tilt toward the cursor at different depths, with a soft light */
+    .crm-mail { position: relative; }
+    .crm-mail::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--lit, 0); background: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.34), rgba(255,255,255,0) 70%); }
+    html[lang="ja"] :is(.pl-h2, [data-i18n="case-h2"]) span { display: block; }
     .crm-cap { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
     /* hero stats: a quiet ledger row under the actions */
@@ -692,6 +696,44 @@
       <p class="crm-cap" data-i18n="duo-cap">Sample emails designed by hanjo for a fictional brand.</p>
     </div>
 
+    <script>
+    (function () {
+      var hero = document.querySelector('.pl-hero');
+      var mails = [].slice.call(document.querySelectorAll('.crm-mail'));
+      var fine = matchMedia('(hover: hover) and (pointer: fine)');
+      var calm = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!hero || !mails.length) return;
+      var depth = [10, 22];                       /* px of drift: the second email floats closer */
+      var to = { x: 0, y: 0, lit: 0 }, now = { x: 0, y: 0, lit: 0 }, cx = 0, cy = 0, raf = 0;
+      function draw() {
+        var left = 0;
+        ['x', 'y', 'lit'].forEach(function (k) {
+          now[k] += (to[k] - now[k]) * 0.1;
+          left = Math.max(left, Math.abs(to[k] - now[k]));
+        });
+        if (left < 0.002) { now.x = to.x; now.y = to.y; now.lit = to.lit; }
+        mails.forEach(function (m, i) {
+          var r = m.parentNode.getBoundingClientRect();
+          var rest = !now.x && !now.y && !now.lit;
+          m.style.transform = rest ? '' : 'perspective(900px) translate3d(' + (now.x * depth[i]).toFixed(2) + 'px,' + (now.y * depth[i] * 0.3).toFixed(2) + 'px,0) rotateX(' + (-now.y * 9).toFixed(2) + 'deg) rotateY(' + (now.x * 11).toFixed(2) + 'deg)';
+          m.style.setProperty('--gx', (cx - r.left).toFixed(0) + 'px');
+          m.style.setProperty('--gy', (cy - r.bottom + m.offsetHeight).toFixed(0) + 'px');
+          m.style.setProperty('--lit', now.lit.toFixed(3));
+        });
+        raf = left < 0.002 ? 0 : requestAnimationFrame(draw);
+      }
+      function go() { if (!raf) raf = requestAnimationFrame(draw); }
+      hero.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || !fine.matches || calm.matches) return;
+        var r = hero.getBoundingClientRect();
+        cx = e.clientX; cy = e.clientY;
+        to.x = Math.max(-1, Math.min(1, (cx - r.left) / r.width * 2 - 1));
+        to.y = Math.max(-1, Math.min(1, (cy - r.top) / r.height * 2 - 1));
+        to.lit = 1; go();
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () { to.x = to.y = to.lit = 0; go(); });
+    })();
+    </script>
     <div class="pl-tools" aria-label="Email platforms">
       <span data-i18n="tools-l">We work in</span>
       <span class="platform-row">
@@ -1048,22 +1090,22 @@
         'lang-toggle':      'EN',
         'nav-cta':          '無料相談 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'chip-avail':       '残り2社限定',
-        'duo-1':            '1回目の注文へ',
-        'duo-2':            '2回目の注文へ',
+        'duo-1':            '初回購入を後押し',
+        'duo-2':            '2回目の購入を後押し',
         'duo-cap':            'hanjoが制作したデザイン見本です。ブランド名は架空のものです。',
-        'hero-h1':          '2回目の注文は、<strong>メールでつくる。</strong>',
+        'hero-h1':          '一度きりの購入で、<strong>終わらせない。</strong>',
         'hero-byline':      'Kei Nakayama &nbsp;·&nbsp; ロサンゼルス、CA',
-        'hero-desc':        '広告費をかけて出会ったお客様に、もう一度買っていただく。Shopifyのブランド向けに、メールとSMSの企画、文章、デザイン、設定まで引き受けます。',
+        'hero-desc':        '広告費をかけて獲得したお客様に、2回目、3回目も買っていただくためのメールとSMSです。Shopifyのブランド向けに、企画から文章、デザイン、配信設定までお任せいただけます。',
         'hero-cta':         '無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
-        'hero-see-work':    'その仕組みを見る',
-        'proof-1-label':    '月あたり回収できる売上',
-        'proof-1-sub':      '集客コストへの再投資に回る',
-        'proof-2-label':    'アクティブ顧客数',
-        'proof-2-sub':      '30人 → 300人（12ヶ月・ペットフードブランド）',
-        'proof-3-label':    'チャーン削減',
-        'proof-3-sub':      '月間15% → 9%',
-        'wall-h2':          'メールが、一度きりの来訪客を<span>リピート顧客に変えます。</span>',
-        'wall-desc':        '広告で来てくれるのは一度きり。二度目、十度目の購入を生むのがメールです。育てた顧客リストは、いまブランドが持てる最も価値ある資産のひとつ。その歩みを設計します。',
+        'hero-see-work':    'リピートにつながる流れを見る',
+        'proof-1-label':    '毎月取り戻した売上',
+        'proof-1-sub':      '新規の集客に再投資',
+        'proof-2-label':    '継続中のお客様',
+        'proof-2-sub':      '12か月で30人から300人に（ペットフード）',
+        'proof-3-label':    '解約率',
+        'proof-3-sub':      '月15%から9%に改善',
+        'wall-h2':          '2回目の購入は、<span>メールがきっかけになります。</span>',
+        'wall-desc':        '広告は、最初の1回を買っていただくためのもの。その後も思い出して買っていただくには、こちらから連絡できる手段が必要です。初めて知った方がリピーターになるまで、いつ、何を送るかを設計します。',
         'lc-sim':           'シミュレーション',
         'lc-s0':            '見込み客',
         'lc-s1':            '初回購入',
@@ -1071,71 +1113,71 @@
         'lc-z0':            '見込み客',
         'lc-z1':            '初回購入',
         'lc-z2':            'リピート',
-        'lc-f0':            '<b>ウェルカムフロー</b> <span class="lc-arrow">→ 初回購入</span>',
-        'lc-f1':            '<b>リピート促進フロー</b> <span class="lc-arrow">→ リピート</span>',
-        'gaps-h2':          'DTCブランドに多い、<span>顧客を失い続ける3つのパターン。</span>',
-        'gap-1':            '購入後のフローがウェルカムメールで止まっています。米国の顧客にとっては、その後に接点がないのと同じです。',
-        'gap-2':            'ウィンバックのタイミングが遅すぎます。送る頃には、顧客はすでに他を選んでいます。',
-        'gap-3':            '解約防止フローがありません。あるいは1通送って終わりです。',
-        'gaps-callout':     '米国で展開している日本のブランドに、特によく見られます。メールの仕組みは後回しにされがちで、その間にも顧客は離れ続けています。\n        <strong>ここを整えるだけで、翌月の広告費より価値が出ることが多いです。</strong>',
-        'case-h2':          '日本のペットフードブランド。<span>12ヶ月でアクティブ顧客が30人から300人に。</span>',
-        'case-1-label':     'アクティブ顧客数',
-        'case-1-sub':       '30人 → 300人（12ヶ月）',
-        'case-2-label':     'チャーン率',
-        'case-2-sub':       '月間15% → 9%',
-        'chart-caption':    '月間アクティブ顧客 · 30人 → 300人',
+        'lc-f0':            '<b>初回購入前のメール</b> <span class="lc-arrow">→ 初回購入</span>',
+        'lc-f1':            '<b>買い足しのご案内</b> <span class="lc-arrow">→ リピート</span>',
+        'gaps-h2':          'お客様が離れる、<span>よくある3つの原因。</span>',
+        'gap-1':            '自動メールが、最初のあいさつだけで終わっている。商品が届いたあと、ブランドからの連絡が途絶えています。',
+        'gap-2':            'しばらく買っていない方への連絡が遅い。メールが届くころには、もう別の商品を使っています。',
+        'gap-3':            '解約を考えている方への案内がない。あっても、1通送って終わりです。',
+        'gaps-callout':     '新規の集客に追われて、メールは後回しになりがちです。\n        <strong>広告費を増やす前に、まずここを整えることをおすすめします。</strong>',
+        'case-h2':          '12か月で、お客様が<span>30人から300人に。</span>',
+        'case-1-label':     '継続中のお客様',
+        'case-1-sub':       '12か月で30人から300人に',
+        'case-2-label':     '解約率',
+        'case-2-sub':       '月15%から9%に改善',
+        'chart-caption':    '継続中のお客様の推移（30人から300人）',
         'case-tag':         '日本のペットフード · Shopify',
-        'case-story':       '依頼が来た時点では、チャーンが高く、ウィンバックフローもなく、リピートされないせいで広告費が粗利を圧迫していました。充実した購入後フローと教育コンテンツのシリーズで、離れることを考える前に習慣を作りました。チャーンは15%から9%に下がり、LTVが上がりました。解放された粗利が集客に回り、12ヶ月でアクティブ顧客が30人から300人になりました。',
-        'services-h2':      'DTCブランドのための、<span>LTVを伸ばす仕組みを構築します。</span>',
-        'services-callout': '英語のコピー執筆、メールデザイン、フロー構築まで一貫して対応します。ブランドアセットを共有していただければ、英語コンテンツの制作から設定まで丸ごとお任せいただけます。<strong>すでに配信中なら改善から。まだなら、プラットフォーム選びも含めて一緒に考えます。</strong>',
-        'svc-1-h': 'フロー診断と再構築',
-        'svc-1-p': '現状を把握し、問題を特定します。そして直します。',
-        'svc-2-h': 'ポップアップ最適化',
-        'svc-2-p': 'ウェルカムオファー、離脱インテント、モバイル対応A/Bテスト。多くのブランドが静かにリスト獲得を漏らしている場所です。',
-        'svc-3-h': 'カスタマーライフサイクルフロー',
-        'svc-3-p': '購入後、補充リマインダー、スキップ・一時停止防止、再アクティベーション。オンボーディングだけでなく、全体のフローをカバーします。',
-        'svc-4-h': '解約・チャーン防止',
-        'svc-4-p': '解約理由、注文履歴、LTVでセグメント分け。ほとんどのブランドが持っていません。持つべきです。',
-        'svc-5-h': 'ウィンバックと再エンゲージメント',
-        'svc-5-p': '任意の日数ではなく、顧客の行動に合わせたタイミングで。その差は大きいです。',
-        'svc-6-h': 'セグメンテーションとリスト管理',
-        'svc-6-p': '健全なリスト、配信停止のロジック、エンゲージメントの階層整備。他のすべての土台になる部分です。',
-        'hiw-h2':     'まずは<span>無料診断から。</span>',
+        'case-story':       'ご相談をいただいた当時は解約が多く、離れた方に戻ってきていただく仕組みもありませんでした。広告費をかけても、利益が残りにくい状態です。そこで、購入後のメールを増やし、フードを続けるうえで役立つ情報もお届けしました。解約率は月15%から9%に下がり、生まれた利益を集客に回せるようになりました。その結果、継続中のお客様は12か月で30人から300人に増えました。',
+        'services-h2':      '長く買っていただくために、<span>お任せいただけること。</span>',
+        'services-callout': '英語の文章、メールのデザイン、配信の設定まで、まとめて引き受けます。ご用意いただくのは、ロゴや商品写真などの素材だけです。<strong>すでに配信している方は改善から。これからの方は、配信ツール選びからご相談ください。</strong>',
+        'svc-1-h': 'いまの配信の診断と作り直し',
+        'svc-1-p': '配信中のメールをすべて確認し、成果が出ていないところから直します。',
+        'svc-2-h': 'メール登録ポップアップの改善',
+        'svc-2-p': '特典の内容、表示するタイミング、スマホでの見え方を比べながら、登録してくださる方を増やします。',
+        'svc-3-h': '購入後の自動メール',
+        'svc-3-p': '使い方のご案内、買い足しのお知らせ、定期購入のスキップや一時停止への対応。初回の購入から長くお付き合いいただくまでを支えます。',
+        'svc-4-h': '解約の防止',
+        'svc-4-p': '解約の理由、注文回数、購入金額に合わせて、ご案内の内容を変えます。全員に同じ割引を送ることはしません。',
+        'svc-5-h': '離れたお客様への再案内',
+        'svc-5-p': '「30日後に一律」ではなく、その方がいつも買う間隔に合わせてお送りします。',
+        'svc-6-h': '配信先の整理',
+        'svc-6-p': '開封や購入の状況でお客様を分け、反応のない方への送りすぎを防ぎます。メールが迷惑メールに入りにくくなります。',
+        'hiw-h2':     'まずは<span>無料相談から。</span>',
         'step-1-h':   '状況をお聞かせください',
-        'step-1-p':   'いまのメール配信の状況、課題、目標を、フォームからお送りください。日本語または英語で、メールにてご返信します。',
-        'step-2-h':   '現状を確認する',
-        'step-2-p':   'メール配信を始めているなら、うまくいっていることと改善点をお伝えします。まだなら、今の段階で移行が適切かを判断します。資料も提案書も必要ありません。まず何をすべきかを、直接お伝えします。',
-        'step-3-h':   '進め方を決める',
-        'step-3-p':   'まずプロジェクトとして構築し、その後は月額契約で運用します。プロジェクトは通常 $1,500〜$3,000 から（スコープによる）。どちらの金額も、着手前にメールでお伝えします。',
-        'faq-h2':     '最初によく聞かれる、<span>4つの質問。</span>',
-        'faq-1-h':    '英語のコピー執筆とメールデザインも対応してもらえますか？',
-        'faq-1-p':    'はい、フルサービスで対応します。米国の顧客向けの英語コピーを執筆し、メールをデザインし、フローを構築します。ブランドアセットと方向性を共有していただければ、英語コンテンツの制作から設定まですべて担当します。',
+        'step-1-p':   'いまのメール配信の状況、お困りのこと、目標をフォームからお送りください。日本語のメールでお返事します。',
+        'step-2-h':   'いまの配信を確認します',
+        'step-2-p':   'すでに配信している方には、うまくいっている点と直すべき点をお伝えします。これからの方には、いま始めるべきかどうかも含めてお伝えします。資料のご用意は必要ありません。',
+        'step-3-h':   '進め方と費用を決めます',
+        'step-3-p':   '最初に仕組みを作り、その後は月額で運用します。制作費は $1,500〜$3,000 からで、内容によって変わります。制作費も月額も、始める前にメールでお伝えします。',
+        'faq-h2':     'よくいただく<span>4つの質問。</span>',
+        'faq-1-h':    '英語の文章やデザインもお願いできますか？',
+        'faq-1-p':    'はい。アメリカのお客様に向けた英語の文章、メールのデザイン、配信の設定まで、すべてお任せいただけます。ロゴや写真などの素材と、ご希望のイメージをお送りください。',
         'faq-2-h':    '費用はどれくらいですか？',
-        'faq-2-p':    'プロジェクトは、スコープによりますが通常 $1,500〜$3,000 から。その後の運用は月額契約です。どちらの金額も、着手前にメールでお伝えします。',
-        'faq-4-h':    'プロジェクトの期間は？',
-        'faq-4-p':    'フルのフロー構築は、キックオフからローンチまで3〜5週間が目安です。診断は約1週間。スコープと、フィードバックやアセットを提供するスピードによって変わります。',
+        'faq-2-p':    '制作費は $1,500〜$3,000 からで、内容によって変わります。その後の運用は月額です。どちらの金額も、始める前にメールでお伝えします。',
+        'faq-4-h':    'どれくらいの期間がかかりますか？',
+        'faq-4-p':    '自動メールをひと通り作る場合、開始から配信まで3〜5週間が目安です。いまの配信の診断だけなら、約1週間です。作る量と、素材やご確認をいただく時期によって変わります。',
         'faq-5-h':    '日本語でやり取りできますか？',
-        'faq-5-p':    'はい。ブランドの担当者との打ち合わせや日々のやり取りは日本語で進めます。米国の顧客に届けるメールコンテンツは英語で制作します。メール配信ツールもShopifyも、慣れていない段階から一緒に進められます。',
+        'faq-5-p':    'はい。お打ち合わせも日々のご連絡も日本語です。アメリカのお客様に届くメールは英語で作ります。配信ツールやShopifyに慣れていない方も、使い方からご案内します。',
         'about-caption-name': '中山 慧',
         'about-caption-role': 'hanjo 創業者',
-        'about-h2':    '自分でも一度、<span>こういうブランドを作ろうとした。</span>',
-        'about-p1':    '数年前、日本でミールキットブランドを始めようとしました。どれだけ大変かを肌で感じるところまでは進みました。仕入れ、パッケージング、物流。最初の1件を届けるまでに、解決すべき問題は山ほどありました。<strong>自信を持って売れるプロダクトが、最終的には作れませんでした。</strong>',
-        'about-p2':    'その経験が、一緒に仕事をする人への見方を変えました。こだわり抜いたプロダクトを作り、それを米国市場に持ち込み、諦めずに続けている創業者たちへの尊敬は大きいです。',
-        'about-p3':    '今はロサンゼルスを拠点に、日本のブランドのメール運用を担当しています。米国向けには英語のコピーを書き、メールをデザインし、フローを構築します。日本語でやり取りしながら、米国の顧客に届けるメールコミュニケーションを整えます。',
-        'about-p4':    '日本のブランドが持つ誠実さや世界観は、メールでも伝えられます。汎用的なメール設定では、その独自性が出ません。米国の顧客が自然に継続して買いたくなる仕組みを、ブランドに合わせて作ります。',
-        'about-p5':    '私たちは、プロダクト開発とオペレーションに集中したい創業者を支えるチームです。リテンション側は丸ごとお任せください。',
+        'about-h2':    '自分も一度、<span>ブランドを立ち上げようとしました。</span>',
+        'about-p1':    '数年前、日本でミールキットのブランドを始めようとしました。仕入れ、パッケージ、配送。最初の1件をお届けするまでに、決めることも、うまくいかないことも山ほどありました。<strong>結局、自信を持って売れる商品は作れませんでした。</strong>',
+        'about-p2':    'だからこそ、納得のいく商品を作り上げ、アメリカにまで届けようとしている方を、心から尊敬しています。',
+        'about-p3':    'いまはロサンゼルスを拠点に、日本のブランドのメール運用を手がけています。アメリカのお客様に向けたメールも、日本語でご相談いただきながら、英語の文章とデザインで形にします。',
+        'about-p4':    '日本のブランドらしい誠実さや世界観は、メールでも伝えられます。どのブランドでも使えるひな形ではなく、そのブランドの言葉と見せ方で作ります。',
+        'about-p5':    '商品づくりとお店の運営に集中していただけるように、買ってくださった方との関係づくりをお引き受けします。',
         'testimonial-quote': '「ブランドと顧客のことを理解した上で動いてくれた。私たちのサブスクリプションモデルがどう動いているかを把握し、短期的な数字ではなく、持続的な成長に意味のある仕組みを作ってくれた。」',
         'testimonial-name':  'ブランドオーナー',
         'testimonial-brand': '日本のペットフード · Shopify',
-        'cta-h2-a': '米国で獲得した顧客が',
-        'cta-h2-b': 'リピートしていない理由がある。',
-        'cta-p':    'いまの配信の状況やお悩みをお聞かせください。フォームは1分ほどで終わり、日本語または英語でメールにてご返信します。',
+        'cta-h2-a': '一度買ったお客様に、',
+        'cta-h2-b': 'また買っていただくために。',
+        'cta-p':    'いまの配信の状況やお困りのことをお聞かせください。フォームの入力は1分ほどです。日本語のメールでお返事します。',
         'tools-l':  '対応ツール',
-        'where-h':  'ひとつの循環の中の、<span>ひとつの役割。</span>',
-        'where-p':  '広告とWebサイトでお客様を呼び込み、最初の購入につなげます。CRMが担うのは、二度目、十度目の購入です。離れていったお客様には、Recoveryがもう一度声をかけます。',
-        'where-c':  '現在地',
+        'where-h':  'CRMが受け持つのは、<span>2回目からの購入です。</span>',
+        'where-p':  '広告で知っていただき、Webサイトで最初の購入へ。そこから先、くり返し買っていただくための連絡がCRMです。購入の途中で離れた方には、Recoveryでもう一度ご案内します。',
+        'where-c':  'このページ',
         'cta-btn':  '無料相談をはじめる <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
-        'cta-note': 'ご相談のみでも歓迎です。日本語でどうぞ。',
+        'cta-note': 'ご相談だけでも歓迎です。',
         'footer-name':     'Kei Nakayama',
         'footer-about':    '会社概要',
         'footer-terms':    '利用規約',
